@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Class Schedule</title>
+  <link rel="stylesheet" href="master Schedule.css" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <div class="header">
+    <div class="header-left">
+      <div class="header-icon">🎓</div>
+      <div>
+        <div class="header-title">IBIT — Master Schedule</div>
+        <div class="header-sub">Institute of Business &amp; Information Technology &nbsp;</div>
+      </div>
+    </div>
+    
+  </div>
+
+  <!-- ── Day Tabs ── -->
+  <div class="tabs-bar">
+    <button class="tab-btn active" onclick="showDay('mon', this)">Monday</button>
+    <button class="tab-btn" onclick="showDay('tue', this)">Tuesday</button>
+    <button class="tab-btn" onclick="showDay('wed', this)">Wednesday</button>
+    <button class="tab-btn" onclick="showDay('thu', this)">Thursday</button>
+    <button class="tab-btn" onclick="showDay('fri', this)">Friday</button>
+  </div>
+
+  <!-- ── Legend ── -->
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot bbit"></span> BBIT</div>
+    <div class="legend-item"><span class="legend-dot bsba"></span> BSBA</div>
+  </div>
+
+  <!-- ══════════════ MONDAY ══════════════ -->
+  <div id="mon" class="day-panel active">
+
+    <span class="section-label">BBIT</span>
+    <div class="scroll-x">
+      <table>
+        <thead>
+          <tr>
+            <th>Batch</th>
+            <th>08:15–09:10</th><th>09:15–10:10</th><th>10:15–11:10</th>
+            <th>11:15–12:10</th><th>12:15–01:10</th><th>01:30–02:25</th>
+            <th>02:30–03:25</th><th>03:30–04:25</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="batch-cell">F22</td>
+            <td><div class="cell"><div class="course-code">IT-471 TOA-MA</div><div class="teacher-name">Mr. Imran Javaid</div><span class="room-badge">Aud 6</span></div></td>
+            <td><div class="cell"><div class="course-code">MGMT-472 OTD-MA</div><div class="teacher-name">Mr. S.F.A. Kazmi</div><span class="room-badge">Aud 6</span></div></td>
+            <td><div class="cell"><div class="course-code">MGMT-472 OTD-AA</div><div class="teacher-name">Mr. S.F.A. Kazmi</div><span class="room-badge">Aud 6</span></div></td>
+            <td><div class="cell"><div class="course-code">MGMT-472 OTD-MB</div><div class="teacher-name">Dr. Hina Saleem</div><span class="room-badge">Aud 1</span></div></td>
+            <td><div class="cell"><div class="course-code">MGMT-472 OTD-AB</div><div class="teacher-name">Dr. Hina Saleem</div><span class="room-badge">Aud 1</span></div></td>
+            <td><div class="cell"><div class="course-code">BUS-421 BL-AB</div><div class="teacher-name">Dr. Naeem Ullah</div><span class="room-badge">Aud 3</span></div></td>
+            <td><div class="cell"><div class="course-code">BUS-421 BL-MB</div><div class="teacher-name">Dr. Naeem Ullah</div><span class="room-badge">Aud 3</span></div></td>
+            <td><div class="cell"><div class="course-code">QTC-402 MA-MB</div><div class="teacher-name">Hafiz Waqas Ashraf</div><span class="room-badge">Aud 9</span></div></td>
+          </tr>
+          <tr>
+            <td class="batch-cell">F23</td>
+            <td><div class="cell"><div class="course-code">IT-463 CA-MA</div><div class="teacher-name">Dr. Abdul Khaliq</div><span class="room-badge">Aud 1</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-463 CA-AA</div><div class="teacher-name">Dr. Abdul Khaliq</div><span class="room-badge">Aud 1</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-362 ECOM-MB</div><div class="teacher-name">Dr. Asim Tanvir</div><span class="room-badge">Aud 8</span></div></td>
+            <td><div class="cell"><div class="course-code">FIN-342 FE-AA</div><div class="teacher-name">Dr. Ghulam Nabi</div><span class="room-badge">Aud 6</span></div></td>
+            <td><div class="cell"><div class="course-code">FIN-442 MCM-AA</div><div class="teacher-name">Dr. M. Imad ud Din</div><span class="room-badge">Aud 2</span></div></td>
+            <td><div class="cell"><div class="course-code">QTC-302 MA-MB</div><div class="teacher-name">Hafiz Waqas Ashraf</div><span class="room-badge">Aud 9</span></div></td>
+            <td><div class="cell"><div class="course-code">QTC-302 AA-AB</div><div class="teacher-name">Khawar Riaz</div><span class="room-badge">Seminar Hall</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-366 OS-MA/AA</div><div class="teacher-name">Mr. Daniyal Ahmad</div><span class="room-badge">Aud 8</span></div></td>
+          </tr>
+          <tr>
+            <td class="batch-cell">F24</td>
+            <td><div class="cell"><div class="course-code">MKTG-482 RMM-AA</div><div class="teacher-name">Mr. Hassan Idrees</div><span class="room-badge">Aud 2</span></div></td>
+            <td><div class="cell"><div class="course-code">DBMS-343 MA</div><div class="teacher-name">Ms. Hafiza Maham</div><span class="room-badge">Aud 7</span></div></td>
+            <td><div class="cell"><div class="course-code">DBMS-343 MB</div><div class="teacher-name">Ms. Hafiza Maham</div><span class="room-badge">Lab 1</span></div></td>
+            <td><div class="cell"><div class="course-code">DBMS-343 AA</div><div class="teacher-name">Mr. Asim Rasul</div><span class="room-badge">Lab 2</span></div></td>
+            <td><div class="cell"><div class="course-code">DBMS-343 AB</div><div class="teacher-name">Mr. Asim Rasul</div><span class="room-badge">Lab 2</span></div></td>
+            <td><div class="cell"><div class="course-code">GENT-201 ERPS-MA</div><div class="teacher-name">Mr. Hassan Idrees</div><span class="room-badge">Aud 2</span></div></td>
+            <td><div class="cell"><div class="course-code">DMBS-343 EA</div><div class="teacher-name">Mr. Mujtaba Ali</div><span class="room-badge">Aud 7</span></div></td>
+            <td><div class="cell"><div class="course-code">DMBS-343 EB</div><div class="teacher-name">Mr. Mujtaba Ali</div><span class="room-badge">Aud 7</span></div></td>
+          </tr>
+          <tr>
+            <td class="batch-cell">F25</td>
+            <td><div class="cell"><div class="course-code">GENG-201 EW-AA</div><div class="teacher-name">Ms. Attiya Rehman</div><span class="room-badge">Aud 5</span></div></td>
+            <td><div class="cell"><div class="course-code">GENG-201 EW-MB/MA</div><div class="teacher-name">Attiya Rehman</div><span class="room-badge">Aud 5</span></div></td>
+            <td><div class="cell"><div class="course-code">GENG-201 EW-MA</div><div class="teacher-name">Ms. Iram Sagheer</div><span class="room-badge">Aud 1</span></div></td>
+            <td><div class="cell"><div class="course-code">IR-101 MA/AA</div><div class="teacher-name">Mr. Mukurrum Babar</div><span class="room-badge">Aud 4</span></div></td>
+            <td><div class="cell"><div class="course-code">GQR-102 QR-MA/AA</div><div class="teacher-name">Dr. Kiran Zahid</div><span class="room-badge">Aud 8</span></div></td>
+            <td><div class="cell"><div class="course-code">ISL-101 AB</div><div class="teacher-name">Mr. S.F.A. Kazmi</div><span class="room-badge">Aud 7</span></div></td>
+            <td><div class="cell"><div class="course-code">IR-101 EA</div><div class="teacher-name">Dr. Iqra Jathol</div><span class="room-badge">Aud 2</span></div></td>
+            <td><div class="cell"><div class="course-code">PF-122 AA/AB/EB/EA</div><div class="teacher-name">Dr. Hassan Khan</div><span class="room-badge">Aud 5</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <span class="section-label">BSBA</span>
+    <div class="scroll-x">
+      <table class="bsba-table">
+        <thead>
+          <tr>
+            <th>Batch</th>
+            <th>08:15–09:10</th><th>09:15–10:10</th><th>10:15–11:10</th>
+            <th>11:15–12:10</th><th>12:15–01:10</th><th>01:30–02:25</th>
+            <th>02:30–03:25</th><th>03:30–04:25</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="batch-cell">F25</td>
+            <td><div class="cell"><div class="course-code">IES-201-AA</div><div class="teacher-name">Dr. Sumera Bhatti</div><span class="room-badge">Aud 2</span></div></td>
+            <td><div class="cell"><div class="course-code">IES-201 IES-MA</div><div class="teacher-name">Dr. Sumera Bhatti</div><span class="room-badge">Aud 9</span></div></td>
+            <td><div class="cell"><div class="course-code">GENG-201 EW-AA</div><div class="teacher-name">Ms. Iram Sagheer</div><span class="room-badge">Aud 2</span></div></td>
+            <td><div class="cell"><div class="course-code">HQ-101 MA/AA</div><div class="teacher-name">Mr. Khawar Riaz</div><span class="room-badge">Seminar Hall</span></div></td>
+            <td><div class="cell"><div class="course-code">IES-201-EA</div><div class="teacher-name">Mr. Ahmed Ibraheem</div><span class="room-badge">Aud 4</span></div></td>
+            <td><div class="cell empty"></div></td>
+            <td><div class="cell"><div class="course-code">HQ-101-EA</div><div class="teacher-name">Dr. Wajid Ali</div><span class="room-badge">Seminar Hall</span></div></td>
+            <td><div class="cell"><div class="course-code">HQ-102 EA/EB</div><div class="teacher-name">Dr. Wajid Ali</div><span class="room-badge">Seminar Hall</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════ TUESDAY ══════════════ -->
+  <div id="tue" class="day-panel">
+
+    <span class="section-label">BBIT</span>
+    <div class="scroll-x">
+      <table>
+        <thead>
+          <tr>
+            <th>Batch</th>
+            <th>08:15–09:10</th><th>09:15–10:10</th><th>10:15–11:10</th>
+            <th>11:15–12:10</th><th>12:15–01:10</th><th>01:30–02:25</th>
+            <th>02:30–03:25</th><th>03:30–04:25</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="batch-cell">F22</td>
+            <td><div class="cell"><div class="course-code">BUS-421 BL-MA</div><div class="teacher-name">Mr. Saqlain Haider</div><span class="room-badge">Aud 3</span></div></td>
+            <td><div class="cell"><div class="course-code">BUS-421 BL-AA</div><div class="teacher-name">Mr. Saqlain Haider</div><span class="room-badge">Aud 3</span></div></td>
+            <td><div class="cell"><div class="course-code">MKTG-480 IM</div><div class="teacher-name">Dr. Nazish Bukhari</div><span class="room-badge">Aud 6</span></div></td>
+            <td><div class="cell"><div class="course-code">MKTG-484 NPO</div><div class="teacher-name">Dr. Amna Arif</div><span class="room-badge">Aud 5</span></div></td>
+            <td><div class="cell"><div class="course-code">BUS-421 AB</div><div class="teacher-name">Dr. Naeem Ullah</div><span class="room-badge">Aud 4</span></div></td>
+            <td><div class="cell"><div class="course-code">BUS-421 MB</div><div class="teacher-name">Dr. Naeem Ullah</div><span class="room-badge">Aud 4</span></div></td>
+            <td><div class="cell empty"></div></td>
+            <td><div class="cell empty"></div></td>
+          </tr>
+          <tr>
+            <td class="batch-cell">F23</td>
+            <td><div class="cell"><div class="course-code">MGMT-370 HRM-MB</div><div class="teacher-name">Dr. Muhammad Akram</div><span class="room-badge">Aud 5</span></div></td>
+            <td><div class="cell"><div class="course-code">MGMT-370 HRM-AB</div><div class="teacher-name">Dr. Muhammad Akram</div><span class="room-badge">Aud 5</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-362 ECOM-AA</div><div class="teacher-name">Ms. Hafiza Maham</div><span class="room-badge">Aud 8</span></div></td>
+            <td><div class="cell"><div class="course-code">MGMT-370 HRM-MA</div><div class="teacher-name">Dr. Shahid A. Zia</div><span class="room-badge">Aud 4</span></div></td>
+            <td><div class="cell"><div class="course-code">MGMT-370 HRM-AA</div><div class="teacher-name">Dr. Shahid A. Zia</div><span class="room-badge">Aud 3</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-362 ECOM-MA</div><div class="teacher-name">Ms. Hafiza Maham</div><span class="room-badge">Lab 1</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-362 ECOM-AB</div><div class="teacher-name">Dr. Asim Tanvir</div><span class="room-badge">Aud 7</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-363 IP-AB</div><div class="teacher-name">Dr. Asim Tanvir</div><span class="room-badge">Aud 8</span></div></td>
+          </tr>
+          <tr>
+            <td class="batch-cell">F24</td>
+            <td><div class="cell"><div class="course-code">IT-363 IP-AA</div><div class="teacher-name">Mr. Ali Nawaz</div><span class="room-badge">Lab 2</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-363 IP-MA</div><div class="teacher-name">Mr. Ali Nawaz</div><span class="room-badge">Lab 2</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-363 IP-MB</div><div class="teacher-name">Dr. Asim Tanvir</div><span class="room-badge">Aud 7</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-364 ISAC-AA</div><div class="teacher-name">Dr. Maarif Sohail</div><span class="room-badge">Aud 8</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-364 ISAC-MA</div><div class="teacher-name">Dr. Maarif Sohail</div><span class="room-badge">Aud 6</span></div></td>
+            <td><div class="cell"><div class="course-code">PMK-240 MB</div><div class="teacher-name">Dr. Nazish Bukhari</div><span class="room-badge">Aud 6</span></div></td>
+            <td><div class="cell"><div class="course-code">GENT-201 ERPS-MB/AB</div><div class="teacher-name">Dr. Mamoona Islam</div><span class="room-badge">Aud 2</span></div></td>
+            <td><div class="cell"><div class="course-code">PMK-240 EA</div><div class="teacher-name">Mr. Zaeem ur Rehman</div><span class="room-badge">Aud 5</span></div></td>
+          </tr>
+          <tr>
+            <td class="batch-cell">F25</td>
+            <td><div class="cell"><div class="course-code">ISL-101 MB</div><div class="teacher-name">Dr. M. Akram Sajid</div><span class="room-badge">Aud 9</span></div></td>
+            <td><div class="cell"><div class="course-code">GENG-201 EW-AB</div><div class="teacher-name">Mr. Shahbaz A Khan</div><span class="room-badge">Aud 9</span></div></td>
+            <td><div class="cell"><div class="course-code">GENG-201 EW-EB/EA</div><div class="teacher-name">Ms. Shafaq Sabeeh</div><span class="room-badge">Aud 9</span></div></td>
+            <td><div class="cell"><div class="course-code">IES-201 MA/AA</div><div class="teacher-name">Mr. Hassan Bin Saadat</div><span class="room-badge">Aud 1</span></div></td>
+            <td><div class="cell"><div class="course-code">IES-201 MB</div><div class="teacher-name">Dr. Mishal Idrees</div><span class="room-badge">Aud 3</span></div></td>
+            <td><div class="cell"><div class="course-code">GQR-102 EA/EB</div><div class="teacher-name">Mr. Hamid Sajjad</div><span class="room-badge">Aud 5</span></div></td>
+            <td><div class="cell"><div class="course-code">IES-201 AB</div><div class="teacher-name">Dr. Mishal Idrees</div><span class="room-badge">Aud 3</span></div></td>
+            <td><div class="cell"><div class="course-code">GQR-102 AB</div><div class="teacher-name">Dr. Farwa Ilyas</div><span class="room-badge">Aud 7</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <span class="section-label">BSBA</span>
+    <div class="scroll-x">
+      <table class="bsba-table">
+        <thead>
+          <tr>
+            <th>Batch</th>
+            <th>08:15–09:10</th><th>09:15–10:10</th><th>10:15–11:10</th>
+            <th>11:15–12:10</th><th>12:15–01:10</th><th>01:30–02:25</th>
+            <th>02:30–03:25</th><th>03:30–04:25</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="batch-cell">F25</td>
+            <td><div class="cell"><div class="course-code">GQR-102 MA</div><div class="teacher-name">Ms. Jawaria Mohsan Dar</div><span class="room-badge">Aud 7</span></div></td>
+            <td><div class="cell"><div class="course-code">FOF-222 FF-MA/AA</div><div class="teacher-name">Hamza Ahmad Qureshi</div><span class="room-badge">Aud 8/4</span></div></td>
+            <td><div class="cell"><div class="course-code">HQ-102 MA/MB</div><div class="teacher-name">Dr. Ayesha Sabeen</div><span class="room-badge">Seminar Hall</span></div></td>
+            <td><div class="cell"><div class="course-code">PF-122 MA/MB</div><div class="teacher-name">Mr. Abdul Mateen</div><span class="room-badge">Lab 2</span></div></td>
+            <td><div class="cell"><div class="course-code">GQR-102 AA</div><div class="teacher-name">Mr. Abdul Rauf</div><span class="room-badge">Aud 6</span></div></td>
+            <td><div class="cell"><div class="course-code">GENG-201 EW-EA</div><div class="teacher-name">Mr. Shahbaz A Khan</div><span class="room-badge">Aud 1</span></div></td>
+            <td><div class="cell"><div class="course-code">GQR-102 EA</div><div class="teacher-name">Dr. Farwa Ilyas</div><span class="room-badge">Aud 6</span></div></td>
+            <td><div class="cell"><div class="course-code">FOF-222 FF-EA</div><div class="teacher-name">Dr. Khalid Shahid</div><span class="room-badge">Aud 9</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════ WEDNESDAY ══════════════ -->
+  <div id="wed" class="day-panel">
+
+    <span class="section-label">BBIT</span>
+    <div class="scroll-x">
+      <table>
+        <thead>
+          <tr>
+            <th>Batch</th>
+            <th>08:15–09:10</th><th>09:15–10:10</th><th>10:15–11:10</th>
+            <th>11:15–12:10</th><th>12:15–01:10</th><th>01:30–02:25</th>
+            <th>02:30–03:25</th><th>03:30–04:25</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="batch-cell">F22</td>
+            <td><div class="cell"><div class="course-code">IT-471 TOA-MA</div><div class="teacher-name">Mr. Imran Javaid</div><span class="room-badge">Aud 6</span></div></td>
+            <td><div class="cell"><div class="course-code">MGMT-472 OTD-MA</div><div class="teacher-name">Mr. S.F.A. Kazmi</div><span class="room-badge">Aud 6</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-468 IS-AA</div><div class="teacher-name">Dr. Maarif Sohail</div><span class="room-badge">Lab 2</span></div></td>
+            <td><div class="cell"><div class="course-code">MGMT-472 OTD-MB</div><div class="teacher-name">Dr. Hina Saleem</div><span class="room-badge">Aud 1</span></div></td>
+            <td><div class="cell"><div class="course-code">MGMT-472 OTD-AB</div><div class="teacher-name">Dr. Hina Saleem</div><span class="room-badge">Aud 1</span></div></td>
+            <td><div class="cell"><div class="course-code">QTC-402 MA-MB</div><div class="teacher-name">Hafiz Waqas Ashraf</div><span class="room-badge">Aud 9</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-471 TOA-AA</div><div class="teacher-name">Mr. Imran Javaid</div><span class="room-badge">Aud 3</span></div></td>
+            <td><div class="cell"><div class="course-code">MGMT-472 OTD-AA</div><div class="teacher-name">Mr. S.F.A. Kazmi</div><span class="room-badge">Aud 6</span></div></td>
+          </tr>
+          <tr>
+            <td class="batch-cell">F23</td>
+            <td><div class="cell"><div class="course-code">IT-463 CA-MA</div><div class="teacher-name">Dr. Abdul Khaliq</div><span class="room-badge">Aud 1</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-463 CA-AA</div><div class="teacher-name">Dr. Abdul Khaliq</div><span class="room-badge">Aud 1</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-362 ECOM-MB</div><div class="teacher-name">Dr. Asim Tanvir</div><span class="room-badge">Aud 8</span></div></td>
+            <td><div class="cell"><div class="course-code">FIN-342 FE-AA</div><div class="teacher-name">Dr. Ghulam Nabi</div><span class="room-badge">Aud 6</span></div></td>
+            <td><div class="cell"><div class="course-code">FIN-442 MCM-AA</div><div class="teacher-name">Dr. M. Imad ud Din</div><span class="room-badge">Aud 2</span></div></td>
+            <td><div class="cell"><div class="course-code">QTC-302 MA-MB</div><div class="teacher-name">Hafiz Waqas Ashraf</div><span class="room-badge">Aud 9</span></div></td>
+            <td><div class="cell"><div class="course-code">MKTG-382 SSM-AA</div><div class="teacher-name">Mr. Sarosh Butt</div><span class="room-badge">Aud 7</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-366 OS-AA/MA</div><div class="teacher-name">Mr. Daniyal Ahmad</div><span class="room-badge">Aud 4</span></div></td>
+          </tr>
+          <tr>
+            <td class="batch-cell">F24</td>
+            <td><div class="cell"><div class="course-code">MKTG-482 RMM-AA</div><div class="teacher-name">Mr. Hassan Idrees</div><span class="room-badge">Aud 2</span></div></td>
+            <td><div class="cell"><div class="course-code">GENT-201 ERPS-MA</div><div class="teacher-name">Mr. Hassan Idrees</div><span class="room-badge">Aud 2</span></div></td>
+            <td><div class="cell"><div class="course-code">DBMS-343 AA/AB</div><div class="teacher-name">Mr. Asim Rasul</div><span class="room-badge">Aud 2</span></div></td>
+            <td><div class="cell"><div class="course-code">PMAE-112 POM-MA/AA</div><div class="teacher-name">Dr. Sadaf Zafar</div><span class="room-badge">Aud 1/5</span></div></td>
+            <td><div class="cell"><div class="course-code">HQ-202 EA/EB</div><div class="teacher-name">Dr. Wajid Ali</div><span class="room-badge">Aud 9</span></div></td>
+            <td><div class="cell"><div class="course-code">FOF-222 FF-AB/MB/AA</div><div class="teacher-name">Kashif Gulzar</div><span class="room-badge">Aud 4/Lab2/3</span></div></td>
+            <td><div class="cell"><div class="course-code">DMBS-343 EA/EB</div><div class="teacher-name">Mr. Mujtaba Ali</div><span class="room-badge">Aud 7</span></div></td>
+            <td><div class="cell empty"></div></td>
+          </tr>
+          <tr>
+            <td class="batch-cell">F25</td>
+            <td><div class="cell"><div class="course-code">GENG-201 EW-AA</div><div class="teacher-name">Ms. Attiya Rehman</div><span class="room-badge">Aud 5</span></div></td>
+            <td><div class="cell"><div class="course-code">GENG-201 EW-MB/MA</div><div class="teacher-name">Attiya Rehman</div><span class="room-badge">Aud 5</span></div></td>
+            <td><div class="cell"><div class="course-code">GENG-201 EW-MA</div><div class="teacher-name">Ms. Iram Sagheer</div><span class="room-badge">Aud 3</span></div></td>
+            <td><div class="cell"><div class="course-code">IR-101 MA/AA</div><div class="teacher-name">Mr. Mukurrum Babar</div><span class="room-badge">Aud 4</span></div></td>
+            <td><div class="cell"><div class="course-code">ISL-101 EB</div><div class="teacher-name">Dr. M. Akram Sajid</div><span class="room-badge">Aud 8</span></div></td>
+            <td><div class="cell"><div class="course-code">IR-101 EA</div><div class="teacher-name">Dr. Iqra Jathol</div><span class="room-badge">Aud 2</span></div></td>
+            <td><div class="cell"><div class="course-code">GQR-102 MA/AA</div><div class="teacher-name">Dr. Kiran Zahid</div><span class="room-badge">Aud 7/6</span></div></td>
+            <td><div class="cell"><div class="course-code">PF-122 AA/AB/EB/EA</div><div class="teacher-name">Dr. Hassan Khan</div><span class="room-badge">Aud 5</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <span class="section-label">BSBA</span>
+    <div class="scroll-x">
+      <table class="bsba-table">
+        <thead>
+          <tr>
+            <th>Batch</th>
+            <th>08:15–09:10</th><th>09:15–10:10</th><th>10:15–11:10</th>
+            <th>11:15–12:10</th><th>12:15–01:10</th><th>01:30–02:25</th>
+            <th>02:30–03:25</th><th>03:30–04:25</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="batch-cell">F25</td>
+            <td><div class="cell"><div class="course-code">GENG-201 EW-MA/AA</div><div class="teacher-name">Ms. Iram Sagheer</div><span class="room-badge">Aud 3/7</span></div></td>
+            <td><div class="cell"><div class="course-code">PF-122 AA</div><div class="teacher-name">Mr. Abdul Mateen</div><span class="room-badge">Aud 8</span></div></td>
+            <td><div class="cell"><div class="course-code">HQ-202 AA/AB</div><div class="teacher-name">Hafiz Waqas Ashraf</div><span class="room-badge">Aud 9</span></div></td>
+            <td><div class="cell"><div class="course-code">IES-201 IES-MA/AA</div><div class="teacher-name">Dr. Sumera Bhatti</div><span class="room-badge">Aud 9/7</span></div></td>
+            <td><div class="cell"><div class="course-code">IES-201-EA</div><div class="teacher-name">Mr. Ahmed Ibraheem</div><span class="room-badge">Aud 8</span></div></td>
+            <td><div class="cell"><div class="course-code">PF-122-EA / Lab</div><div class="teacher-name">Mr. Imran Javed</div><span class="room-badge">Aud 4/Lab1&2</span></div></td>
+            <td><div class="cell"><div class="course-code">HQ-101-EA</div><div class="teacher-name">Dr. Wajid Ali</div><span class="room-badge">Seminar Hall</span></div></td>
+            <td><div class="cell empty"></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════ THURSDAY ══════════════ -->
+  <div id="thu" class="day-panel">
+
+    <span class="section-label">BBIT</span>
+    <div class="scroll-x">
+      <table>
+        <thead>
+          <tr>
+            <th>Batch</th>
+            <th>08:15–09:10</th><th>09:15–10:10</th><th>10:15–11:10</th>
+            <th>11:15–12:10</th><th>12:15–01:10</th><th>01:30–02:25</th>
+            <th>02:30–03:25</th><th>03:30–04:25</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="batch-cell">F22</td>
+            <td><div class="cell"><div class="course-code">BUS-421 BL-MA</div><div class="teacher-name">Mr. Saqlain Haider</div><span class="room-badge">Aud 3</span></div></td>
+            <td><div class="cell"><div class="course-code">BUS-421 BL-AA</div><div class="teacher-name">Mr. Saqlain Haider</div><span class="room-badge">Aud 3</span></div></td>
+            <td><div class="cell"><div class="course-code">MKTG-480 IM</div><div class="teacher-name">Dr. Nazish Bukhari</div><span class="room-badge">Aud 6</span></div></td>
+            <td><div class="cell"><div class="course-code">MKTG-484 NPO</div><div class="teacher-name">Dr. Amna Arif</div><span class="room-badge">Aud 5</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-468 IS-MA</div><div class="teacher-name">Dr. Maarif Sohail</div><span class="room-badge">Aud 5</span></div></td>
+            <td><div class="cell empty"></div></td><td><div class="cell empty"></div></td><td><div class="cell empty"></div></td>
+          </tr>
+          <tr>
+            <td class="batch-cell">F23</td>
+            <td><div class="cell"><div class="course-code">MGMT-370 HRM-MB</div><div class="teacher-name">Dr. Muhammad Akram</div><span class="room-badge">Aud 5</span></div></td>
+            <td><div class="cell"><div class="course-code">MGMT-370 HRM-AB</div><div class="teacher-name">Dr. Muhammad Akram</div><span class="room-badge">Aud 5</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-362 ECOM-AA</div><div class="teacher-name">Ms. Hafiza Maham</div><span class="room-badge">Aud 8</span></div></td>
+            <td><div class="cell"><div class="course-code">MGMT-370 HRM-MA</div><div class="teacher-name">Dr. Shahid A. Zia</div><span class="room-badge">Aud 4</span></div></td>
+            <td><div class="cell"><div class="course-code">MGMT-370 HRM-AA</div><div class="teacher-name">Dr. Shahid A. Zia</div><span class="room-badge">Aud 3</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-363 IP-MB</div><div class="teacher-name">Dr. Asim Tanvir</div><span class="room-badge">Aud 8</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-364 ISAC-AB</div><div class="teacher-name">Mr. Attique Ahmad</div><span class="room-badge">Aud 9</span></div></td>
+            <td><div class="cell empty"></div></td>
+          </tr>
+          <tr>
+            <td class="batch-cell">F24</td>
+            <td><div class="cell"><div class="course-code">DBMS-343 MA</div><div class="teacher-name">Ms. Hafiza Maham</div><span class="room-badge">Aud 8</span></div></td>
+            <td><div class="cell"><div class="course-code">PMK-240 MB</div><div class="teacher-name">Dr. Nazish Bukhari</div><span class="room-badge">Aud 6</span></div></td>
+            <td><div class="cell"><div class="course-code">GENT-201 ERPS-MB/AB</div><div class="teacher-name">Dr. Mamoona Islam</div><span class="room-badge">Aud 2</span></div></td>
+            <td><div class="cell"><div class="course-code">GENT-201 ERPS-AA</div><div class="teacher-name">Dr. Hina Saleem</div><span class="room-badge">Aud 1</span></div></td>
+            <td><div class="cell"><div class="course-code">PMK-240 EA</div><div class="teacher-name">Mr. Zaeem ur Rehman</div><span class="room-badge">Aud 5</span></div></td>
+            <td><div class="cell"><div class="course-code">PMK-240 EB / FOF-222 EB</div><div class="teacher-name">Zaeem / Dr. Ghulam Nabi</div><span class="room-badge">Aud 3/6</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-364 ISAC-MB/AA/MA</div><div class="teacher-name">Mr. Attique / Dr. Maarif</div><span class="room-badge">Lab2/Aud8</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-363 IP-AA/MA</div><div class="teacher-name">Mr. Ali Nawaz</div><span class="room-badge">Lab 1/2</span></div></td>
+          </tr>
+          <tr>
+            <td class="batch-cell">F25</td>
+            <td><div class="cell"><div class="course-code">ISL-101 AB</div><div class="teacher-name">Mr. S.F.A. Kazmi</div><span class="room-badge">Aud 5</span></div></td>
+            <td><div class="cell"><div class="course-code">GENG-201 EW-AB/EB/EA</div><div class="teacher-name">Shahbaz / Shafaq Sabeeh</div><span class="room-badge">Aud 6/9/9</span></div></td>
+            <td><div class="cell"><div class="course-code">IES-201 MA/AA</div><div class="teacher-name">Mr. Hassan Bin Saadat</div><span class="room-badge">Lab2/Aud1</span></div></td>
+            <td><div class="cell"><div class="course-code">IES-201 MB</div><div class="teacher-name">Dr. Mishal Idrees</div><span class="room-badge">Aud 3</span></div></td>
+            <td><div class="cell"><div class="course-code">GQR-102 AB</div><div class="teacher-name">Dr. Farwa Ilyas</div><span class="room-badge">Aud 7</span></div></td>
+            <td><div class="cell"><div class="course-code">GQR-102 EA/EB</div><div class="teacher-name">Mr. Hamid Sajjad</div><span class="room-badge">Aud 5</span></div></td>
+            <td><div class="cell"><div class="course-code">IES-201 EB/EA</div><div class="teacher-name">Mr. Ali Abbas</div><span class="room-badge">Aud 7</span></div></td>
+            <td><div class="cell empty"></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <span class="section-label">BSBA</span>
+    <div class="scroll-x">
+      <table class="bsba-table">
+        <thead>
+          <tr>
+            <th>Batch</th>
+            <th>08:15–09:10</th><th>09:15–10:10</th><th>10:15–11:10</th>
+            <th>11:15–12:10</th><th>12:15–01:10</th><th>01:30–02:25</th>
+            <th>02:30–03:25</th><th>03:30–04:25</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="batch-cell">F25</td>
+            <td><div class="cell"><div class="course-code">GQR-102 MA</div><div class="teacher-name">Ms. Jawaria Mohsan Dar</div><span class="room-badge">Aud 7</span></div></td>
+            <td><div class="cell"><div class="course-code">PMAE-112 POM-MB</div><div class="teacher-name">Ms. Shahla Sohaib</div><span class="room-badge">Aud 2</span></div></td>
+            <td><div class="cell"><div class="course-code">PMK-240 AA</div><div class="teacher-name">Dr. Amna Arif</div><span class="room-badge">Aud 7</span></div></td>
+            <td><div class="cell"><div class="course-code">HQ-202 MA/MB</div><div class="teacher-name">Dr. Ayesha Sabeen</div><span class="room-badge">Seminar Hall</span></div></td>
+            <td><div class="cell"><div class="course-code">FOF-222 FF-MA</div><div class="teacher-name">Hamza Ahmad Qureshi</div><span class="room-badge">Lab 1</span></div></td>
+            <td><div class="cell"><div class="course-code">PF-122 MA/MB</div><div class="teacher-name">Mr. Abdul Mateen</div><span class="room-badge">Lab 1</span></div></td>
+            <td><div class="cell"><div class="course-code">GQR-102 AA</div><div class="teacher-name">Mr. Abdul Rauf</div><span class="room-badge">Aud 7</span></div></td>
+            <td><div class="cell"><div class="course-code">FOF-222 FF-EA</div><div class="teacher-name">Dr. Khalid Shahid</div><span class="room-badge">Aud 9</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════════ FRIDAY ══════════════ -->
+  <div id="fri" class="day-panel">
+
+    <span class="section-label">BBIT</span>
+    <div class="scroll-x">
+      <table>
+        <thead>
+          <tr>
+            <th>Batch</th>
+            <th>08:15–09:10</th><th>09:15–10:10</th><th>10:15–11:10</th>
+            <th>11:15–12:10</th><th>12:15–01:00</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="batch-cell">F22</td>
+            <td><div class="cell empty"></div></td>
+            <td><div class="cell"><div class="course-code">IT-468 IS-MA/AA</div><div class="teacher-name">Dr. Maarif Sohail</div><span class="room-badge">Aud 7</span></div></td>
+            <td><div class="cell empty"></div></td>
+            <td><div class="cell empty"></div></td>
+            <td><div class="cell empty"></div></td>
+          </tr>
+          <tr>
+            <td class="batch-cell">F23</td>
+            <td><div class="cell empty"></div></td>
+            <td><div class="cell"><div class="course-code">IT-363 IP-AB</div><div class="teacher-name">Dr. Asim Tanvir</div><span class="room-badge">Aud 4</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-363 IP-MA</div><div class="teacher-name">Mr. Ali Nawaz</div><span class="room-badge">Lab 1</span></div></td>
+            <td><div class="cell"><div class="course-code">MKTG-382 SSM-AA</div><div class="teacher-name">Mr. Sarosh Butt</div><span class="room-badge">Aud 7</span></div></td>
+            <td><div class="cell empty"></div></td>
+          </tr>
+          <tr>
+            <td class="batch-cell">F24</td>
+            <td><div class="cell"><div class="course-code">IT-364 ISAC-AB</div><div class="teacher-name">Mr. Attique Ahmad</div><span class="room-badge">Lab 1</span></div></td>
+            <td><div class="cell"><div class="course-code">IT-364 ISAC-MB</div><div class="teacher-name">Mr. Attique Ahmad</div><span class="room-badge">Aud 8</span></div></td>
+            <td><div class="cell"><div class="course-code">HQ-202 AA/AB</div><div class="teacher-name">Hafiz Waqas Ashraf</div><span class="room-badge">Seminar Hall</span></div></td>
+            <td><div class="cell empty"></div></td>
+            <td><div class="cell empty"></div></td>
+          </tr>
+          <tr>
+            <td class="batch-cell">F25</td>
+            <td><div class="cell"><div class="course-code">IR-101 MA</div><div class="teacher-name">Mr. Mukurrum Babar</div><span class="room-badge">Aud 3</span></div></td>
+            <td><div class="cell"><div class="course-code">IR-101 AA</div><div class="teacher-name">Mr. Mukurrum Babar</div><span class="room-badge">Aud 3</span></div></td>
+            <td><div class="cell"><div class="course-code">HQ-202 MA/MB</div><div class="teacher-name">Dr. Ayesha Sabeen</div><span class="room-badge">Aud 9</span></div></td>
+            <td><div class="cell"><div class="course-code">ISL-101 EB</div><div class="teacher-name">Dr. M. Akram Sajid</div><span class="room-badge">Aud 8</span></div></td>
+            <td><div class="cell"><div class="course-code">IR-101 EA</div><div class="teacher-name">Dr. Iqra Jathol</div><span class="room-badge">Aud 5</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <span class="section-label">BSBA</span>
+    <div class="scroll-x">
+      <table class="bsba-table">
+        <thead>
+          <tr>
+            <th>Batch</th>
+            <th>08:15–09:10</th><th>09:15–10:10</th><th>10:15–11:10</th>
+            <th>11:15–12:10</th><th>12:15–01:00</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="batch-cell">F25</td>
+            <td><div class="cell"><div class="course-code">HQ-102 AA/AB</div><div class="teacher-name">Hafiz Waqas Ashraf</div><span class="room-badge">Seminar Hall</span></div></td>
+            <td><div class="cell"><div class="course-code">PF-122 MA/AA</div><div class="teacher-name">Mr. Abdul Mateen</div><span class="room-badge">Aud 2</span></div></td>
+            <td><div class="cell"><div class="course-code">HQ-101 MA/AA</div><div class="teacher-name">Mr. Khawar Riaz</div><span class="room-badge">Seminar Hall</span></div></td>
+            <td><div class="cell"><div class="course-code">PF-122 AA AB EA EB (Lab)</div><div class="teacher-name">Dr. Hassan Khan</div><span class="room-badge">Aud 2,3,4,5</span></div></td>
+            <td><div class="cell"><div class="course-code">ISL-101 MB + PF-122 EA Lab</div><div class="teacher-name">Dr. Akram Sajid / Imran Javed</div><span class="room-badge">Aud 8/Lab1&2</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="footer-note">IBIT Class Schedule (Ramadan) — Spring Term 2026 &nbsp;·&nbsp; Last updated 16/02/2026</p>
+
+  <script>
+    function showDay(id, btn) {
+      document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+
+  <script src="../JS/navigation.js"></script>
+</body>
+</html>

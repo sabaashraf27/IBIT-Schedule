@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Force the three stat cards into a single row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 640px) {
+      .stats-row { grid-template-columns: 1fr; }
+    }
+
+    /* Master Schedule (violet) stat card variant — deeper tone */
+    .stat-card--violet { border-left: 4px solid #7c3aed; }
+    .stat-card__icon-wrap--violet { background-color: #c4b5fd; color: #5b21b6; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== TOP NAVIGATION BAR ===== -->
+  <header class="topbar">
+    <button class="btn-back" aria-label="Go back">
+      <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      Back
+    </button>
+    <h1 class="topbar__title">Student Dashboard</h1>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <!-- ===== STATS CARDS ROW ===== -->
+    <div class="stats-row">
+
+      <!-- Cancelled Classes stat -->
+      <div class="stat-card stat-card--red" style="cursor:pointer;" onclick="window.location.href='cancelled.html'">
+        <div class="stat-card__body">
+          <p class="stat-card__label">Cancelled Classes</p>
+         <p class="stat-card__number" id="cancelled-count">0</p>
+          <p class="stat-card__sub">Total Across All Batches</p>
+        </div>
+        <div class="stat-card__icon-wrap stat-card__icon-wrap--red">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Free Auditoriums stat -->
+      <div class="stat-card stat-card--blue" style="cursor:pointer;" onclick="window.location.href='auditoriums.html'">
+        <div class="stat-card__body">
+          <p class="stat-card__label">Free Auditoriums</p>
+          <p class="stat-card__number stat-card__number--blue">12</p>
+          <p class="stat-card__sub">Currently Available</p>
+        </div>
+        <div class="stat-card__icon-wrap stat-card__icon-wrap--blue">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+            <line x1="12" y1="12" x2="12" y2="16"></line>
+            <line x1="10" y1="14" x2="14" y2="14"></line>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Master Schedule stat -->
+      <div class="stat-card stat-card--violet" style="cursor:pointer;" onclick="window.location.href='master-schedule.html'">
+        <div class="stat-card__body">
+          <p class="stat-card__label">Master Schedule</p>
+          <p class="stat-card__sub">All Batches Timetable</p>
+        </div>
+        <div class="stat-card__icon-wrap stat-card__icon-wrap--violet">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+      </div>
+
+    </div><!-- /.stats-row -->
+
+
+    <!-- ===== SELECT YOUR BATCH SECTION ===== -->
+    <section class="card batch-section" aria-labelledby="batch-heading">
+      <h2 class="section-heading" id="batch-heading">
+        <svg class="icon-section" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        Select Your Batch
+      </h2>
+
+      <div class="batch-grid" role="list">
+
+        <!-- ── F22 ── -->
+        <div class="batch-card" role="listitem" tabindex="0"
+          aria-label="Select Batch F22" aria-expanded="false"
+          data-batch="f22" onclick="toggleDropdown(this)">
+          <svg class="batch-card__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span class="batch-card__label">F22</span>
+          <svg class="batch-card__chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+          <!-- Dropdown -->
+          <div class="batch-dropdown" role="menu">
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F22', 'Morning A')">Morning A</div>
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F22', 'Morning B')">Morning B</div>
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F22', 'Afternoon A')">Afternoon A</div>
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F22', 'Afternoon B')">Afternoon B</div>
+          </div>
+        </div>
+
+        <!-- ── F23 ── -->
+        <div class="batch-card" role="listitem" tabindex="0"
+          aria-label="Select Batch F23" aria-expanded="false"
+          data-batch="f23" onclick="toggleDropdown(this)">
+          <svg class="batch-card__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="batch-card__label">F23</span>
+          <svg class="batch-card__chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+          <div class="batch-dropdown" role="menu">
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F23', 'Morning A')">Morning A</div>
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F23', 'Morning B')">Morning B</div>
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F23', 'Afternoon A')">Afternoon A</div>
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F23', 'Afternoon B')">Afternoon B</div>
+          </div>
+        </div>
+
+        <!-- ── F24 ── -->
+        <div class="batch-card" role="listitem" tabindex="0"
+          aria-label="Select Batch F24" aria-expanded="false"
+          data-batch="f24" onclick="toggleDropdown(this)">
+          <svg class="batch-card__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span class="batch-card__label">F24</span>
+          <svg class="batch-card__chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+          <div class="batch-dropdown" role="menu">
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F24', 'Morning A')">Morning A</div>
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F24', 'Morning B')">Morning B</div>
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F24', 'Afternoon A')">Afternoon A</div>
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F24', 'Afternoon B')">Afternoon B</div>
+          </div>
+        </div>
+
+        <!-- ── F25 ── (2-step: first program, then section) -->
+        <div class="batch-card" role="listitem" tabindex="0"
+          aria-label="Select Batch F25" aria-expanded="false"
+          data-batch="f25" onclick="toggleDropdown(this)">
+          <svg class="batch-card__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span class="batch-card__label">F25</span>
+          <svg class="batch-card__chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+
+          <!-- Step 1: Program selection -->
+          <div class="batch-dropdown batch-dropdown--programs" role="menu" id="f25-programs">
+            <p class="batch-dropdown__group-label">Select Program</p>
+            <div class="batch-dropdown__item batch-dropdown__item--has-sub" role="menuitem"
+              onclick="showF25Sections(event, 'BSBA')">
+              BSBA
+              <svg class="item-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+            <div class="batch-dropdown__item batch-dropdown__item--has-sub" role="menuitem"
+              onclick="showF25Sections(event, 'BBIT')">
+              BBIT
+              <svg class="item-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Step 2: Section selection for F25 (hidden until program clicked) -->
+          <div class="batch-dropdown batch-dropdown--sections" role="menu" id="f25-sections" style="display:none;">
+            <button class="batch-dropdown__back" onclick="backToPrograms(event)">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              Back
+            </button>
+            <p class="batch-dropdown__group-label" id="f25-program-label">Sections</p>
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F25', 'Morning A')">Morning A</div>
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F25', 'Morning B')">Morning B</div>
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F25', 'Afternoon A')">Afternoon A</div>
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F25', 'Afternoon B')">Afternoon B</div>
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F25', 'Evening A')">Evening A</div>
+            <div class="batch-dropdown__item" role="menuitem" onclick="selectSection(event, 'F25', 'Evening B')">Evening B</div>
+          </div>
+
+        </div><!-- /.batch-card F25 -->
+
+      </div><!-- /.batch-grid -->
+    </section>
+
+
+    <!-- ===== RECENT ANNOUNCEMENTS SECTION ===== -->
+    <section class="card announcements-section" aria-labelledby="announce-heading">
+      <h2 class="section-heading" id="announce-heading">
+        <svg class="icon-section icon-bell" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        Recent Announcements
+      </h2>
+
+      <div class="table-wrapper">
+        <table class="announce-table" role="table" aria-label="Recent Announcements">
+          <thead>
+            <tr>
+              <th scope="col">Type</th>
+              <th scope="col">Announcement</th>
+              <th scope="col">Details</th>
+              <th scope="col">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <!-- Row 1: Cancelled -->
+            <tr class="row-cancelled">
+              <td data-label="Type">
+                <span class="badge badge--cancelled">
+                  <svg class="badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="15" y1="9" x2="9" y2="15"></line>
+                    <line x1="9" y1="9" x2="15" y2="15"></line>
+                  </svg>
+                  CANCELLED
+                </span>
+              </td>
+              <td class="announce-title" data-label="Announcement">Database Systems Class Cancelled</td>
+              <td class="announce-details" data-label="Details">
+                <p>Monday's Database Systems lecture has been cancelled due to teacher unavailability.</p>
+                <span class="time-tag">
+                  <svg class="icon-clock" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  09:30–11:00
+                </span>
+              </td>
+              <td class="announce-date" data-label="Date">Mar 20, 2026</td>
+            </tr>
+
+            <!-- Row 2: Rescheduled -->
+            <tr class="row-rescheduled">
+              <td data-label="Type">
+                <span class="badge badge--rescheduled">
+                  <svg class="badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <polyline points="1 20 1 14 7 14"></polyline>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                  </svg>
+                  RESCHEDULED
+                </span>
+              </td>
+              <td class="announce-title" data-label="Announcement">Web Development Class Rescheduled</td>
+              <td class="announce-details" data-label="Details">
+                <p>Wednesday's Web Development class moved from 11:00–12:30 to 14:00–15:30 in Room 204.</p>
+                <span class="time-tag">
+                  <svg class="icon-clock" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  11:00–12:30
+                </span>
+              </td>
+              <td class="announce-date" data-label="Date">Mar 22, 2026</td>
+            </tr>
+
+            <!-- Row 3: Rescheduled -->
+            <tr class="row-rescheduled">
+              <td data-label="Type">
+                <span class="badge badge--rescheduled">
+                  <svg class="badge__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <polyline points="1 20 1 14 7 14"></polyline>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                  </svg>
+                  RESCHEDULED
+                </span>
+              </td>
+              <td class="announce-title" data-label="Announcement">Software Engineering Lab Shifted</td>
+              <td class="announce-details" data-label="Details">
+                <p>Friday's lab session moved to Computer Lab 3 due to maintenance in Lab 1.</p>
+                <span class="time-tag">
+                  <svg class="icon-clock" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  14:00–15:30
+                </span>
+              </td>
+              <td class="announce-date" data-label="Date">Mar 24, 2026</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    /* ===== Dropdown open / close ===== */
+    function toggleDropdown(card) {
+      var isOpen = card.classList.contains('batch-card--open');
+      // close every card first
+      document.querySelectorAll('.batch-card--open').forEach(function (c) {
+        c.classList.remove('batch-card--open');
+        c.setAttribute('aria-expanded', 'false');
+        // reset F25 to step 1 whenever it closes
+        var progs = c.querySelector('#f25-programs');
+        var secs  = c.querySelector('#f25-sections');
+        if (progs && secs) { progs.style.display = ''; secs.style.display = 'none'; }
+      });
+      if (!isOpen) {
+        card.classList.add('batch-card--open');
+        card.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    /* Close dropdowns when clicking outside */
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.batch-card')) {
+        document.querySelectorAll('.batch-card--open').forEach(function (c) {
+          c.classList.remove('batch-card--open');
+          c.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+
+    /* Keyboard support: Enter / Space to open */
+    document.querySelectorAll('.batch-card').forEach(function (card) {
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleDropdown(card);
+        } else if (e.key === 'Escape') {
+          card.classList.remove('batch-card--open');
+          card.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    /* ===== F25 program -> sections (BBIT / BSBA both get 6 sections) ===== */
+    var f25Sections = {
+      BBIT: ['Morning A', 'Morning B', 'Afternoon A', 'Afternoon B', 'Evening A', 'Evening B'],
+      BSBA: ['Morning A', 'Morning B', 'Afternoon A', 'Afternoon B', 'Evening A', 'Evening B']
+    };
+
+    function showF25Sections(event, program) {
+      event.stopPropagation();
+      var card = event.currentTarget.closest('.batch-card');
+      var progs = card.querySelector('#f25-programs');
+      var secs  = card.querySelector('#f25-sections');
+      var label = card.querySelector('#f25-program-label');
+
+      label.textContent = program + ' — Sections';
+
+      // rebuild section items for the chosen program
+      // remove old item nodes (keep back button + label)
+      secs.querySelectorAll('.batch-dropdown__item').forEach(function (n) { n.remove(); });
+      f25Sections[program].forEach(function (sec) {
+        var item = document.createElement('div');
+        item.className = 'batch-dropdown__item';
+        item.setAttribute('role', 'menuitem');
+        item.textContent = sec;
+        item.addEventListener('click', function (ev) {
+          selectSection(ev, 'F25 ' + program, sec);
+        });
+        secs.appendChild(item);
+      });
+
+      progs.style.display = 'none';
+      secs.style.display  = 'block';
+    }
+
+    function backToPrograms(event) {
+      event.stopPropagation();
+      var card  = event.currentTarget.closest('.batch-card');
+      var progs = card.querySelector('#f25-programs');
+      var secs  = card.querySelector('#f25-sections');
+      progs.style.display = '';
+      secs.style.display  = 'none';
+    }
+
+    /* ===== Map each batch+section to its specific HTML file ===== */
+    /* Batches not yet uploaded (F24, F25) fall back to schedule.html  */
+    var scheduleFiles = {
+      'F22|Morning A':         'F22-MorningA.html',
+      'F22|Morning B':         'F22-MorningB.html',
+      'F22|Afternoon A':       'F22-AfternoonA.html',
+      'F22|Afternoon B':       'F22-AfternoonB.html',
+      'F23|Morning A':         'F23-MorningA.html',
+      'F23|Morning B':         'F23-MorningB.html',
+      'F23|Afternoon A':       'F23-AfternoonA.html',
+      'F23|Afternoon B':       'F23-AfternoonB.html',
+      'F24|Morning A':         'F24-MorningA.html',
+      'F24|Morning B':         'F24-MorningB.html',
+      'F24|Afternoon A':       'F24-AfternoonA.html',
+      'F24|Afternoon B':       'F24-AfternoonB.html',
+      'F25 BBIT|Morning A':    'F25-BBIT-MorningA.html',
+      'F25 BBIT|Morning B':    'F25-BBIT-MorningB.html'
+    };
+
+    /* ===== Section selected -> toast + navigate to that batch's schedule ===== */
+    function selectSection(event, batch, section) {
+      event.stopPropagation();
+      showToast('Selected: ' + batch + ' — ' + section);
+      document.querySelectorAll('.batch-card--open').forEach(function (c) {
+        c.classList.remove('batch-card--open');
+        c.setAttribute('aria-expanded', 'false');
+        var progs = c.querySelector('#f25-programs');
+        var secs  = c.querySelector('#f25-sections');
+        if (progs && secs) { progs.style.display = ''; secs.style.display = 'none'; }
+      });
+      // Look up the specific file for this batch+section, or fall back
+      var key  = batch + '|' + section;
+      var file = scheduleFiles[key] || ('schedule.html?batch=' + encodeURIComponent(batch) + '&section=' + encodeURIComponent(section));
+      setTimeout(function () { window.location.href = file; }, 400);
+    }
+
+    var toastTimer;
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('toast--visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        t.classList.remove('toast--visible');
+      }, 2200);
+    }
+
+    /* Back button in topbar */
+    document.querySelector('.btn-back').addEventListener('click', function () {
+      if (window.history.length > 1) window.history.back();
+    });
+  </script>
+
+  
+
+  
+  <script src="../JS/navigation.js"></script>
+  <script>
+async function loadStudentDashboard(batchName, section) {
+  const today = new Date().toISOString().slice(0, 10);
+  const url = `/IP_Project_Final/IP_Project_out/PHP/get_student_dashboard.php?batch_name=${encodeURIComponent(batchName)}&section=${encodeURIComponent(section)}&date=${today}`;
+
+  const res = await fetch(url);
+  const data = await res.json();
+
+  if (data.error) {
+    console.error(data.error);
+    return;
+  }
+
+  // 1) Cancelled count card
+  document.getElementById('cancelled-count').textContent = data.cancelled_count ?? 0;
+
+  // 2) data.notifications => cancelled classes list banane ke liye use karo
+  // 3) data.free_auditoriums => free auditorium section ke liye use karo
+}
+
+// example call:
+loadStudentDashboard('F23', 'Morning A');
+</script>
+</body>
+</html>

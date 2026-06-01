@@ -1,0 +1,411 @@
+/* ============================================================
+   STUDENT DASHBOARD — cancelled.css
+   ============================================================
+   Table of contents:
+   1. CSS Custom Properties (Design Tokens)
+   2. CSS Reset & Base Styles
+   3. Top Navigation Bar
+   4. Main Content Layout
+   5. Page Title
+   6. Cancelled Classes Card
+   7. Class List Items
+   8. Batch Tag
+   9. Badge
+   10. Responsive Breakpoints
+   ============================================================ */
+
+
+/* ============================================================
+   1. CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+   ============================================================ */
+:root {
+  /* Brand */
+  --color-teal-dark:        #1a7a6e;
+  --color-teal-mid:         #2a9d8f;
+
+  /* Page background */
+  --color-bg:               #e8f7f4;
+
+  /* Card */
+  --color-card-bg:          #ffffff;
+  --color-card-border:      #e4ede9;
+
+  /* Cancel icon */
+  --color-red-icon-bg:      #fff0f0;
+  --color-red-icon:         #e53935;
+
+  /* Cancelled badge */
+  --color-red-badge-bg:     #fde8e8;
+  --color-red-badge-text:   #c62828;
+  --color-red-badge-border: #f5c2c2;
+
+  /* Row hover */
+  --color-row-hover:        #fdf8f8;
+
+  /* Divider */
+  --color-divider:          #f0f5f4;
+
+  /* Text */
+  --color-text-primary:     #1a2e2b;
+  --color-text-secondary:   #4a6360;
+  --color-text-muted:       #8a9e9b;
+
+  /* Batch tag colours */
+  --color-f22-bg:    #e0f2fe;  --color-f22-text: #0369a1;  --color-f22-border: #bae6fd;
+  --color-f23-bg:    #f3e8ff;  --color-f23-text: #7e22ce;  --color-f23-border: #e9d5ff;
+  --color-f24-bg:    #fef3c7;  --color-f24-text: #b45309;  --color-f24-border: #fde68a;
+  --color-f25-bg:    #dcfce7;  --color-f25-text: #15803d;  --color-f25-border: #bbf7d0;
+
+  /* Spacing */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   32px;
+  --space-2xl:  48px;
+
+  /* Radius */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   18px;
+  --radius-pill: 50px;
+
+  /* Shadows */
+  --shadow-card:   0 2px 12px rgba(26, 122, 110, 0.07);
+  --shadow-topbar: 0 2px 8px rgba(0, 0, 0, 0.14);
+
+  /* Typography */
+  --font-family:           'DM Sans', sans-serif;
+  --font-size-xs:          11px;
+  --font-size-sm:          13px;
+  --font-size-base:        15px;
+  --font-size-md:          16px;
+  --font-size-lg:          18px;
+  --font-size-xl:          22px;
+  --font-weight-normal:    400;
+  --font-weight-medium:    500;
+  --font-weight-semibold:  600;
+  --font-weight-bold:      700;
+
+  /* Transitions */
+  --transition-fast: 0.14s ease;
+  --transition-base: 0.22s ease;
+}
+
+
+/* ============================================================
+   2. CSS RESET & BASE STYLES
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: var(--font-family); cursor: pointer; border: none; background: none; }
+
+:focus-visible {
+  outline: 3px solid var(--color-teal-mid);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+
+/* ============================================================
+   3. TOP NAVIGATION BAR
+   ============================================================ */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  background-color: var(--color-teal-dark);
+  padding: 14px var(--space-xl);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-topbar);
+}
+
+/* Back button */
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  background-color: #ffffff;
+  color: var(--color-teal-dark);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.btn-back:hover  { background-color: #e8f5f3; transform: translateX(-2px); }
+.btn-back:active { transform: translateX(0); }
+
+.icon-arrow { width: 15px; height: 15px; flex-shrink: 0; }
+
+/* Dashboard title */
+.topbar__title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: #ffffff;
+  letter-spacing: -0.3px;
+}
+
+
+/* ============================================================
+   4. MAIN CONTENT LAYOUT
+   ============================================================ */
+.main-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-xl) var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+
+/* ============================================================
+   5. PAGE TITLE
+   ============================================================ */
+.page-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.3px;
+}
+
+
+/* ============================================================
+   6. CANCELLED CLASSES CARD
+   ============================================================ */
+.card {
+  background-color: var(--color-card-bg);
+  border: 1.5px solid var(--color-card-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.card__heading {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-lg);
+  letter-spacing: -0.1px;
+}
+
+
+/* ============================================================
+   7. CLASS LIST ITEMS
+   ============================================================ */
+.classes-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Single class row */
+.class-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--space-md) var(--space-sm);
+  border-bottom: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast);
+}
+
+.class-item:last-child { border-bottom: none; }
+
+.class-item:hover { background-color: var(--color-row-hover); }
+
+/* ── Left block: icon + stacked text ── */
+.class-item__left {
+  display: flex;
+  align-items: flex-start;   /* align to top so icon sits next to name */
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+/* Red circle icon container */
+.class-item__icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-red-icon-bg);
+  border: 1.5px solid #fca5a5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* Nudge down slightly so it centres visually against the name line */
+  margin-top: 2px;
+}
+
+.class-item__icon-wrap svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-red-icon);
+  stroke: var(--color-red-icon);
+}
+
+/* Stacked text: name → teacher → batch tag */
+.class-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.class-item__name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.class-item__teacher {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-normal);
+}
+
+/* ── Right block: time + cancelled badge ── */
+.class-item__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-shrink: 0;
+}
+
+/* Time with clock icon */
+.class-item__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.icon-clock {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+
+/* ============================================================
+   8. BATCH TAG  — text-only pill, no icon
+   ============================================================ */
+.batch-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.3px;
+  border: 1.5px solid transparent;
+  white-space: nowrap;
+  /* sits on its own line inside .class-item__info */
+  align-self: flex-start;
+}
+
+/* Per-batch colours */
+.batch-tag--f22 { background-color: var(--color-f22-bg); color: var(--color-f22-text); border-color: var(--color-f22-border); }
+.batch-tag--f23 { background-color: var(--color-f23-bg); color: var(--color-f23-text); border-color: var(--color-f23-border); }
+.batch-tag--f24 { background-color: var(--color-f24-bg); color: var(--color-f24-text); border-color: var(--color-f24-border); }
+.batch-tag--f25 { background-color: var(--color-f25-bg); color: var(--color-f25-text); border-color: var(--color-f25-border); }
+
+
+/* ============================================================
+   9. BADGE
+   ============================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge--cancelled {
+  background-color: var(--color-red-badge-bg);
+  color: var(--color-red-badge-text);
+  border: 1px solid var(--color-red-badge-border);
+}
+
+
+/* ============================================================
+   10. RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* ── Tablet: ≤ 768px ── */
+@media (max-width: 768px) {
+  .main-content { padding: var(--space-lg) var(--space-lg) var(--space-xl); }
+  .topbar__title { font-size: var(--font-size-lg); }
+  .page-title    { font-size: var(--font-size-lg); }
+
+  /* Stack time + badge under each other */
+  .class-item__right {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-xs);
+  }
+}
+
+/* ── Mobile: ≤ 540px ── */
+@media (max-width: 540px) {
+  .topbar { padding: var(--space-sm) var(--space-md); gap: var(--space-sm); }
+  .topbar__title { font-size: var(--font-size-md); }
+  .btn-back { font-size: var(--font-size-sm); padding: 5px 10px; }
+
+  .main-content { padding: var(--space-md) var(--space-md) var(--space-xl); gap: var(--space-md); }
+
+  .card { padding: var(--space-lg); border-radius: var(--radius-lg); }
+
+  /* Whole row stacks vertically */
+  .class-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-xs);
+  }
+
+  /* Right side spreads across full width */
+  .class-item__right {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    width: 100%;
+  }
+
+  .class-item__name { white-space: normal; }
+}

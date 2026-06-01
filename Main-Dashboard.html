@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>IBIT Schedule</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- ^ To link font "Awesome" for icons-->
+    <link rel="stylesheet" href="Main-Dashboard.css">
+</head>
+
+<body>
+
+    <img id="logo" src="logo.png" alt="IBIT-LOGO">
+    <h1 id="title"> IBIT Schedule</h1>
+    <h4>Manage and View class Schedule, auditoriums and courses</h4>
+    <div class="portal-container">
+        <div class="admin-div">
+            <div class="shield-icon">
+                <i class="fa-solid fa-shield"></i>
+            </div>
+            <h2> Admin Portal</h2>
+            <p> Manage schedules, add/edit/delete classes, and view auditorium status</p>
+            <button onclick="window.location.href='Admin-Login.html' "> Access Admin Portal</button>
+        </div>
+        <div class="student-div">
+            <div class="cap-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h2> Student Portal</h2>
+            <p> View your schedule, canceled lectures, and available auditoriums</p>
+            <button> Access Student Portal</button>
+        </div>
+        <div class="faculty-div">
+            <div class="pen-icon">
+                <i class="fa-solid fa-pen"></i>
+            </div>
+            <h2> Faculty Portal</h2>
+            <p> Teacher Schedule, Batch, Section, Time and assigned auditoriums </p>
+            <button onclick="window.location.href='Teacher-Login.html' "> Access Faculty Portal</button>
+        </div>
+    </div>
+  <script src="../../JS/navigation.js"></script>
+</body>
+
+</html>

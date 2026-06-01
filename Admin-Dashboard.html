@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>IBIT Admin Dashboard</title>
+    <!-- To link font "Awesome" for icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="Admin-Dashboard.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-part1">
+            <div class="page-name">IBIT Admin Panel</div>
+            <div><button class="logout-button" onclick="window.location.href='Main-Dashboard.html' "> &larr; Log
+                    Out</button></div>
+        </div>
+        <div class="navbar">
+            <div data-target="page-dashboard" class="active" onclick="showPage('page-dashboard')">Dashboard</div>
+            <div data-target="page-teacher" onclick="showPage('page-teacher')">Teacher Info</div>
+            <div id="nav-item">
+                Batch
+                <div class="dropdown">
+                    <a class="dropdown-option" href="#" data-target="all-batch" onclick="showPage('page-batch-F22')">All
+                        Batches</a>
+                    <a class="dropdown-option" href="#" data-target="page-batch-F22"
+                        onclick="showPage('page-batch-F22')">F22</a>
+                    <a class="dropdown-option" href="#" data-target="page-batch-F23"
+                        onclick="showPage('page-batch-F23')">F23</a>
+                    <a class="dropdown-option" href="#" data-target="page-batch-F24"
+                        onclick="showPage('page-batch-F24')">F24</a>
+                    <a class="dropdown-option" href="#" data-target="page-batch-F25"
+                        onclick="showPage('page-batch-F25')">F25</a>
+                    <a class="dropdown-option" href="#" data-target="page-batch-BSBA25"
+                        onclick="showPage('page-batch-BSBA25')">BSBA-25</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Dashboard PAGE CONTENT -->
+    <div id="page-dashboard" class="page active">
+
+        <div class="dashboard-cards">
+            <div class="teacher-info-card" style="
+            background-color: #2F4156; color: white;" onclick="showPage('page-teacher')">
+                <div class="card-header">
+                    <h3> Teacher Information</h3>
+                    <div class="icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                </div>
+                <p class="count">20</p>
+                <p>Click to view details</p>
+            </div>
+            <div class="aud-info-card" style="
+            background-color: #718355; color: white;" onclick="showPage('page-aud-info')">
+                <div class="card-header">
+                    <h3> Auditoriums</h3>
+                    <div class="icon"><i class="fa-solid fa-building"></i></div>
+                </div>
+                <p class="count">0/0</p>
+                <p>Currently occupied</p>
+            </div>
+            <div class="cancelled-card" style="background-color: #6c2831; color: white;">
+                <div class="card-header">
+                    <h3> Cancelled Lectures</h3>
+                    <div class="icon"><i class="fa-solid fa-x"></i></div>
+                </div>
+                <p class="count">0</p>
+                <p>Lecturs Cancelled Today</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="cancel-lect-block">
+                <h3><i class="fa-solid fa-circle"></i>Cancelled Lectures for the Day</h3>
+                <p>No Lectures running at the moment</p>
+            </div>
+
+            <div class="request-block">
+                <h3><i class="fa-solid fa-circle"></i>Requests from the faculty</h3>
+                <div class="request">
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TEACHER INFO PAGE CONTENT -->
+    <div id="page-teacher" class="page">
+        <div class="teacher-info-header">
+            <h3>
+                Teachers Info and Schedule
+            </h3>
+            <button class="add-btn" onclick="openPopup()"><i class="fa-solid fa-plus"></i> Add Teacher</button>
+        </div>
+
+        <!-- ADD NEW TEACHER -->
+        <div id="overlay">
+            <div class="pop-up">
+                <button class="cross" onclick="closePopup()"><i class="fa-solid fa-x"></i></button>
+                <h2> Add New Teacher</h2>
+
+                <label for="teacher-name">Name</label>
+                <input type="text" id="teacher-name" placeholder="Enter teacher name">
+
+                <label for="teacher-subject">Subject</label>
+                <input type="text" id="teacher-subject" placeholder="Enter subject">
+
+                <label for="teacher-batch">Batch</label>
+                <input type="text" id="teacher-batch" placeholder="Enter batch">
+
+
+                <label for="teacher-mail">Email</label>
+                <input type="email" id="teacher-mail" placeholder="Enter email">
+
+                <label for="teacher-contact">Contact</label>
+                <input type="tel" id="teacher-contact" placeholder="Enter contact">
+
+                <button class="close-btn" onclick="closePopup()">Close</button>
+                <button class="add-teacher" onclick="addTeacher()">Add Teacher</button>
+            </div>
+
+        </div>
+
+        <div class="page-section">
+            <table class="info-table">
+                <thead class="head">
+                    <tr>
+                        <th>Teacher</th>
+                        <th>Subject</th>
+                        <th>Batch</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="teacher-info">
+                
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- ALL BATCH SCHDULE DISPLAY -->
+    <div id="all-batch" class="page">
+        <div class="Batch-header">
+            <h3>
+                All Batch Schedules
+            </h3>
+            <button class="add-schdule" onclick="openSchedulePopup()"><i class="fa-solid fa-plus"></i> Add
+                Schedule</button>
+        </div>
+
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>Batch</th>
+                    <th>Section</th>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Course</th>
+                    <th>Teacher</th>
+                    <th>Auditorium</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="all-schedules">
+                <!-- everything lands here -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- BATCH F22 PAGE CONTENT  -->
+    <div id="page-batch-F22" class="page">
+        <div class="Batch-header">
+            <h3>
+                Batch Schedules
+            </h3>
+            <button class="add-schdule" onclick="openSchedulePopup()"><i class="fa-solid fa-plus"></i> Add
+                Schedule</button>
+        </div>
+
+        <div class="page-section">
+            <div class="schedule-container">
+                <div class="schedule-header">F22 Schedule</div>
+                <!-- SeCTiON 1 Time Table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Morning A</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F22-MA">
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Second section table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Morning B</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F22-MB">
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Third section table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Afternoon A</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F22-AA">
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Fourth section table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Afternoon B</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F22-AB">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BATCH F23 PAGE CONTENT -->
+    <div id="page-batch-F23" class="page">
+        <div class="Batch-header">
+            <h3>
+                Batch Schedules
+            </h3>
+            <button class="add-schdule" onclick="openSchedulePopup()"><i class="fa-solid fa-plus"></i> Add
+                Schedule</button>
+        </div>
+
+        <div class="page-section">
+            <div class="schedule-container">
+                <div class="schedule-header">F23 Schedule</div>
+                <!-- SeCTiON 1 Time Table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Morning A</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F23-MA">
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Second section table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Morning B</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F23-MB">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- SeCTiON 3 Time Table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Afternoon A</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F23-AA">
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Section 4 table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Afternoon B</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F23-AB">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BATCH F24 PAGE -->
+    <div id="page-batch-F24" class="page">
+        <div class="Batch-header">
+            <h3>
+                Batch Schedules
+            </h3>
+            <button class="add-schdule" onclick="openSchedulePopup()"><i class="fa-solid fa-plus"></i> Add
+                Schedule</button>
+        </div>
+
+        <div class="page-section">
+            <div class="schedule-container">
+                <div class="schedule-header">F24 Schedule</div>
+                <!-- SeCTiON 1 Time Table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Morning A</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F24-MA">
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Second section table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Morning B</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F24-MB">
+                        </tbody>
+                    </table>
+                </div>
+                <!-- SeCTiON 3 Time Table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Afternoon A</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F24-AA">
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Section 4 table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Afternoon B</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F24-AB">
+                        </tbody>
+                    </table>
+                </div>
+                <!-- SeCTiON 5 Time Table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Evening A</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F24-EA">
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Section 6 table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Evening B</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F24-EB">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BATCH F25 PAGE -->
+    <div id="page-batch-F25" class="page">
+        <div class="Batch-header">
+            <h3>
+                Batch Schedules
+            </h3>
+            <button class="add-schdule" onclick="openSchedulePopup()"><i class="fa-solid fa-plus"></i> Add
+                Schedule</button>
+        </div>
+
+        <div class="page-section">
+            <div class="schedule-container">
+                <div class="schedule-header">F25 Schedule</div>
+                <!-- SeCTiON 1 Time Table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Morning A</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F25-MA">
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Second section table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Morning B</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F25-MB">
+                        </tbody>
+                    </table>
+                </div>
+                <!-- SeCTiON 3 Time Table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Afternoon A</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F25-AA">
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Section 4 table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Afternoon B</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F25-AB">
+                        </tbody>
+                    </table>
+                </div>
+                <!-- SeCTiON 5 Time Table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Evening A</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F25-EA">
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Section 6 table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Evening B</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-F25-EB">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BATCH BSBA-25 PAGE -->
+    <div id="page-batch-BSBA25" class="page">
+        <div class="Batch-header">
+            <h3>
+                Batch Schedules
+            </h3>
+            <button class="add-schdule" onclick="openSchedulePopup()"><i class="fa-solid fa-plus"></i> Add
+                Schedule</button>
+        </div>
+
+        <div class="page-section">
+            <div class="schedule-container">
+                <div class="schedule-header">BSBA-25 Schedule</div>
+                <!-- SeCTiON 1 Time Table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Morning A</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-BSBA25-MA">
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Second section table -->
+                <div class="schedule-section">
+                    <h3 class="section-title">Morning B</h3>
+                    <table class="schedule-table">
+                        <thead class="head">
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Course</th>
+                                <th>Teacher</th>
+                                <th>Auditorium</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Batch-BSBA25-MB">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- "TO ADD A NEW SCHEDULE" BUTTON -->
+    <div id="schedule-overlay">
+        <div class="schd-pop-up">
+            <button class="cross" onclick="closeSchedulePopup()"><i class="fa-solid fa-x"></i></button>
+            <h2> Add New Schedule</h2>
+
+            <label for="batch-name">Batch</label>
+            <select class="batch-select" id="batch-select">
+                <option value="" disabled selected hidden>Select Batch</option>
+                <option id="batch-F22" value="Batch-F22">F22</option>
+                <option id="batch-F23" value="Batch-F23">F23</option>
+                <option id="batch-F24" value="Batch-F24">F24</option>
+                <option id="batch-F25" value="Batch-F25">F25</option>
+                <option id="batch-BSBA25" value="Batch-BSBA25">BSBA-25</option>
+            </select>
+
+            <label for="section">Section</label>
+            <select class="section-select" id="section-select">
+                <option value="" disabled selected hidden>Select Section</option>
+                <option id="MA" value="MA">MA</option>
+                <option id="MB" value="MB">MB</option>
+                <option id="AA" value="AA">AA</option>
+                <option id="AB" value="AB">AB</option>
+            </select>
+
+            <label for="lect-day">Day</label>
+            <select class="day-select" id="day-select">
+                <option value="" disabled selected hidden>Select Day</option>
+                <option id="monday" value="Monday">Monday</option>
+                <option id="tuesday" value="Tuesday">Tuesday</option>
+                <option id="wednesday" value="Wednesday">Wednesday</option>
+                <option id="thursday" value="Thursday">Thursday</option>
+                <option id="friday" value="Friday">Friday</option>
+            </select>
+
+            <label for="lec-time">Time</label>
+            <div class="time-row">
+                <input type="time" id="inp-start">
+                <span>&dash;</span>
+                <input type="time" id="inp-end">
+            </div>
+
+            <label for="course-name">Course</label>
+            <input type="text" id="course-name" placeholder="Enter course name">
+
+            <!-- Ye lagao -->
+          <label for="course-teacher">Teacher</label>
+           <select id="course-teacher">
+           <option value="" disabled selected hidden>Select Teacher</option>
+            </select>
+
+            <label for="aud">Auditorium</label>
+            <input type="text" id="aud" placeholder="Enter auditorium number">
+
+            <button class="close-btn" onclick="closeSchedulePopup()">Close</button>
+            <button class="add-teacher" onclick="addCourse()">Add Course</button>
+        </div>
+
+    </div>
+
+    <!-- AUD INFORMATION PAGE -->
+    <div id="page-aud-info" class="page aud-info-div">
+        <div class="top-bar">
+            <div class="page-title">
+                Auditoriums & Rooms
+                <span>Institute of Business & Information Technology</span>
+            </div>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-dot dot-free"></div> Free
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot dot-busy"></div> Occupied
+                </div>
+            </div>
+        </div>
+
+        <div class="section-label"><i class="fa-solid fa-building"></i> Auditoriums</div>
+        <div class="room-grid" id="aud-grid">
+            <!-- Cards generated by JS based on schedule -->
+        </div>
+
+        <!-- LABS -->
+        <div class="section-label"><i class="fa-solid fa-computer"></i> Computer Labs</div>
+        <div class="room-grid" id="lab-grid">
+            <!-- CARds Generated by JS on schedule -->
+        </div>
+
+    </div>
+
+    <script src="Admin-Dashboard.js"></script>
+  <script src="../../JS/navigation.js"></script>
+</body>
+
+</html>

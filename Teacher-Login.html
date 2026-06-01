@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>IBIT Schedule-Teacher Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- ^ To link font "Awesome" for icons-->
+    <link rel="stylesheet" href="Login.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <div class="back-btn-wrapper">
+            <button class="back-btn" onclick="window.location.href='Main-Dashboard.html' "> &larr; Back</button>
+        </div>
+        <div class="container">
+            <div class="header">
+                <div class="lock-icon">
+                    <i class=" fa-solid fa-lock"></i>
+                </div>
+                <h4>
+                    Teacher Login
+                </h4>
+                <p>
+                    Enter you credentials to access the Teacher dashboard
+                </p>
+            </div>
+
+            <div class="main-body">
+                <label for="username">Username</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user"></i>
+                    <input id="username" class="name-input" type="text" placeholder="Enter you username">
+                </div>
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input id="password" class="password-input" type="password" placeholder="Enter your password">
+                </div>
+
+                <!-- Button se onclick hatao: -->
+                <button class="login-btn"> Login </button>
+                <a href="Forgot-password.html" class="forgot-pass"> Forgot password? </a>
+                <p class="no-acc">If you belong to faculty and do not have an account; conatct administration</p>
+            </div>
+
+        </div>
+    </div>
+  <script src="../../JS/navigation.js"></script>
+
+<!-- Aur ye script add karo: -->
+<script>
+document.querySelector('.login-btn').onclick = async function() {
+    const email    = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    if (!email || !password) {
+        alert("Please fill in all fields");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('username', email);
+    formData.append('password', password);
+
+    const res  = await fetch('../../PHP/teacher_login.php', {
+        method: 'POST',
+        credentials: 'include',
+        body: formData
+    });
+    const data = await res.json();
+
+    if (data.success) {
+        // Teacher ka naam session se save karo
+        sessionStorage.setItem('teacher_name', data.name);
+        sessionStorage.setItem('teacher_id', data.id);
+        window.location.href = 'Teacher-Dashboard.html';
+    } else {
+        alert(data.error);
+    }
+};
+</script>
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>IBIT Schedule-Admin Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- ^ To link font "Awesome" for icons-->
+    <link rel="stylesheet" href="Login.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <div class="back-btn-wrapper">
+         <button class="back-btn" onclick="window.location.href='Main-Dashboard.html'"> ← Back </button>
+        </div>
+        <div class="container">
+            <div class="header">
+                <div class="lock-icon">
+                    <i class=" fa-solid fa-lock"></i>
+                </div>
+                <h4>
+                    Admin Login
+                </h4>
+                <p>
+                    Enter you credentials to access the admin dashboard
+                </p>
+            </div>
+
+            <div class="main-body">
+                <label for="username">Username</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user"></i>
+                    <input id="username" class="name-input" type="text" placeholder="Enter you username">
+                </div>
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input id="password" class="password-input" type="password" placeholder="Enter your password">
+                </div>
+
+                <button class="login-btn" onclick="window.location.href='Admin-Dashboard.html' "> Login </button>
+                <a href="#" class="forgot-pass"> Forgot password? </a>
+                <p onclick="window.location.href='Admin-Signup.html' ">Don't have an account? <span> Sign Up</span></p>
+            </div>
+
+        </div>
+    </div>
+  <!-- Pehla — navigation.js ke liye -->
+<script src="../../JS/navigation.js"></script>
+
+<!-- Doosra — login code ke liye, alag tag mein -->
+<script>
+document.querySelector('.login-btn').onclick = async function() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    if (!username || !password) {
+        alert("Please fill in all fields");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('username', username);
+    formData.append('password', password);
+
+    const res = await fetch('../../PHP/admin_login.php', {
+        method: 'POST',
+        credentials: 'include',
+        body: formData
+    });
+    const data = await res.json();
+
+    if (data.success) {
+        window.location.href = 'Admin-Dashboard.html';
+    } else {
+        alert(data.error);
+    }
+};
+</script>
+</body>
+
+</html>

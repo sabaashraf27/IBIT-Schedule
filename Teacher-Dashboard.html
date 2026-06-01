@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IBIT Faculty Panel</title>
+    <!-- To link font-awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="Teacher-Dashboard.css">
+</head>
+
+<body>
+    <header>
+        <div class="brand">IBIT <span>Faculty</span> Panel</div>
+        <div class="header-right">
+            <button class="notif-btn" onclick="toggleNotifPanel()" title="Notifications">
+                <i class="fa-solid fa-bell"></i>
+                <span class="notif-badge" id="notif-badge">0</span>
+            </button>
+            <button class="logout-btn" onclick="window.location.href='Main-Dashboard.html'">← Log Out</button>
+        </div>
+    </header>
+
+    <!-- PROFILE BAR -->
+    <div class="profile-strip">
+        <div class="profile-avatar"></div> <!-- Should display the initial of teh member-->
+        <div class="profile-info">
+            <h2>Name of Faculty Person</h2>
+            <p>Faculty Member</p>
+        </div>
+        <div class="profile-right">
+            <button class="request-btn btn-cancel-class" onclick="openRequest('cancel')">
+                <i class="fa-solid fa-circle-xmark"></i> Cancel Class
+            </button>
+            <button class="request-btn btn-leave" onclick="openRequest('leave')">
+                <i class="fa-solid fa-calendar-minus"></i> Apply Leave
+            </button>
+            <button class="request-btn btn-makeup" onclick="openRequest('makeup')">
+                <i class="fa-solid fa-rotate-right"></i> Makeup Class
+            </button>
+        </div>
+    </div>
+    <main>
+        <div class="page-title"><i class="fa-solid fa-calendar-days"></i> My Schedule</div>
+
+        <!-- MONDAY -->
+        <section class="day-card">
+            <div class="day-card-header" onclick="toggleDay(this)">
+                <h3 class="day-title">Monday</h3>
+                <i class="fa-solid fa-chevron-down day-toggle open"></i>
+            </div>
+            <div class="day-body">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Teacher</th>
+                            <th>Subject</th>
+                            <th>Email</th>
+                            <th>Batch & Section</th>
+                            <th>Lectures & Auditorium</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-Monday"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TUESDAY -->
+        <section class="day-card">
+            <div class="day-card-header" onclick="toggleDay(this)">
+                <h3 class="day-title">Tuesday</h3>
+                <i class="fa-solid fa-chevron-down day-toggle open"></i>
+            </div>
+            <div class="day-body">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Teacher</th>
+                            <th>Subject</th>
+                            <th>Email</th>
+                            <th>Batch & Section</th>
+                            <th>Lectures & Auditorium</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-Tuesday"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- WEDNESDAY -->
+        <section class="day-card">
+            <div class="day-card-header" onclick="toggleDay(this)">
+                <h3 class="day-title">Wednesday</h3>
+                <i class="fa-solid fa-chevron-down day-toggle open"></i>
+            </div>
+            <div class="day-body">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Teacher</th>
+                            <th>Subject</th>
+                            <th>Email</th>
+                            <th>Batch & Section</th>
+                            <th>Lectures & Auditorium</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-Wednesday"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- THURSDAY -->
+        <section class="day-card">
+            <div class="day-card-header" onclick="toggleDay(this)">
+                <h3 class="day-title">Thursday</h3>
+                <i class="fa-solid fa-chevron-down day-toggle open"></i>
+            </div>
+            <div class="day-body">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Teacher</th>
+                            <th>Subject</th>
+                            <th>Email</th>
+                            <th>Batch & Section</th>
+                            <th>Lectures & Auditorium</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-Thursday"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- FRIDAY -->
+        <section class="day-card">
+            <div class="day-card-header" onclick="toggleDay(this)">
+                <h3 class="day-title">Friday</h3>
+                <i class="fa-solid fa-chevron-down day-toggle open"></i>
+            </div>
+            <div class="day-body">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Teacher</th>
+                            <th>Subject</th>
+                            <th>Email</th>
+                            <th>Batch & Section</th>
+                            <th>Lectures & Auditorium</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-Friday"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!--REQUEST MODAL -->
+    <div class="overlay" id="request-overlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeRequest()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-title" id="modal-title">Submit Request</div>
+            <div class="modal-subtitle" id="modal-subtitle">Fill in the details below</div>
+
+            <!-- Request type pills -->
+            <div class="type-pills">
+                <div class="type-pill" id="pill-cancel" onclick="setType('cancel')"><i
+                        class="fa-solid fa-circle-xmark"></i> Cancel Class</div>
+                <div class="type-pill" id="pill-leave" onclick="setType('leave')"><i
+                        class="fa-solid fa-calendar-minus"></i> Leave</div>
+                <div class="type-pill" id="pill-makeup" onclick="setType('makeup')"><i
+                        class="fa-solid fa-rotate-right"></i> Makeup Class</div>
+            </div>
+
+            <div class="form-group">
+                <label>Course / Class</label>
+                <select id="req-course">
+                    <option value="" disabled selected hidden>Select your class</option>
+                    <!-- The options should display the current classees a teacher is teaching-->
+                    <option>MGMT-370 HRM — F23 AB</option>
+                    <option>MGMT-370 HRM — F22 MA</option>
+                    <option>MGMT-370 HRM — F22 MB</option>
+                    <option>IT-362 ECOM — F23 MA</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" id="req-date" />
+            </div>
+
+            <!-- Makeup only -->
+            <div class="form-group" id="makeup-time-group" style="display:none;">
+                <label>Proposed Makeup Time</label>
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <input type="time" id="req-start" style="flex:1" />
+                    <span style="color:var(--muted)">–</span>
+                    <input type="time" id="req-end" style="flex:1" />
+                </div>
+            </div>
+
+            <div class="form-group" id="makeup-venue-group" style="display:none;">
+                <label>Proposed Venue</label>
+                <input type="text" id="req-venue" placeholder="e.g. Aud 5" />
+            </div>
+
+            <div class="form-group">
+                <label>Reason / Notes</label>
+                <textarea id="req-reason" placeholder="Briefly explain your reason..."></textarea>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeRequest()">Cancel</button>
+                <button class="btn-primary" onclick="submitRequest()">Submit Request</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATIONS PANEL -->
+    <div class="notif-panel" id="notif-panel">
+        <div class="notif-panel-header"><i class="fa-solid fa-bell"></i> &nbsp;Notifications</div>
+        <div class="notif-list" id="notif-list">
+            <div class="notif-empty">No notifications yet</div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-msg">Request submitted successfully!</span>
+    </div>
+    
+    <script src="Teacher-Dashboard.js"></script>
+    <script src="../../JS/navigation.js"></script>
+    <script>
+
+        // ── On page load ──
+        window.addEventListener('DOMContentLoaded', () => {
+            const name = sessionStorage.getItem('teacher_name') || 'Faculty Member';
+
+            // Profile name
+            document.getElementById('profile-name').textContent = name;
+
+            // Avatar initials
+            const initials = name.trim().split(' ')
+                .filter(Boolean).slice(0, 2)
+                .map(w => w[0].toUpperCase()).join('');
+            document.getElementById('profile-avatar').textContent = initials;
+
+            // Load data from server
+            loadScheduleFromServer();
+            loadAllTeacherNotifications();
+
+            // Default date
+            document.getElementById('req-date').valueAsDate = new Date();
+        });
+
+        // ── Day accordion ──
+        function toggleDay(header) {
+            const body = header.nextElementSibling;
+            const icon = header.querySelector('.day-toggle');
+            const isOpen = !body.classList.contains('collapsed');
+            body.classList.toggle('collapsed', isOpen);
+            icon.classList.toggle('open', !isOpen);
+        }
+
+        const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+
+        // ── Fetch schedule from PHP ──
+        async function loadScheduleFromServer() {
+            const teacherId = sessionStorage.getItem('teacher_id');
+            try {
+                const url = `../../PHP/get_schedule.php`
+                    + (teacherId ? `?teacher_id=${encodeURIComponent(teacherId)}` : '');
+                const res  = await fetch(url, { credentials: 'include' });
+                const data = await res.json();
+
+                // Map PHP field names → internal shape
+                const schedules = data.map(s => ({
+                    teacher: s.teacher,
+                    email:   s.email,
+                    course:  s.course,
+                    day:     s.day,
+                    start:   s.start_time,
+                    time:    s.start_time + ' – ' + s.end_time,
+                    aud:     s.auditorium,
+                    batch:   s.batch_name,
+                    section: s.section,
+                    id:      s.id
+                }));
+
+                renderSchedule(schedules);
+                populateCourseDropdown(schedules);
+
+            } catch (err) {
+                console.error('Schedule load failed:', err);
+                // Fallback to localStorage
+                const cached = JSON.parse(localStorage.getItem('ibit-schedules')) || [];
+                renderSchedule(cached);
+                populateCourseDropdown(cached);
+            }
+        }
+
+        // ── Render rows into each day's tbody ──
+        function renderSchedule(schedules) {
+            days.forEach(day => {
+                const tbody = document.getElementById(`tbody-${day}`);
+                if (!tbody) return;
+                tbody.innerHTML = '';
+
+                const dayRows = schedules
+                    .filter(s => s.day === day)
+                    .sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+
+                if (dayRows.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="5" style="text-align:center;
+                                color:var(--muted); padding:20px; font-style:italic;">
+                                No classes scheduled
+                            </td>
+                        </tr>`;
+                    return;
+                }
+
+                // Group by teacher → one row per teacher
+                const grouped = {};
+                dayRows.forEach(s => {
+                    if (!grouped[s.teacher]) {
+                        grouped[s.teacher] = {
+                            teacher:  s.teacher,
+                            course:   s.course,
+                            email:    s.email || `${s.teacher.split(' ').pop().toLowerCase()}@ibit.edu.pk`,
+                            lectures: []
+                        };
+                    }
+                    grouped[s.teacher].lectures.push({
+                        time:    s.time,
+                        aud:     s.aud,
+                        batch:   s.batch,
+                        section: s.section
+                    });
+                });
+
+                Object.values(grouped).forEach(t => {
+                    const initials = t.teacher.trim().split(' ')
+                        .filter(Boolean).slice(0, 2)
+                        .map(w => w[0].toUpperCase()).join('');
+
+                    const batchBadges = t.lectures.map(l =>
+                        `<span class="lbatch">${l.batch} ${l.section}</span>`
+                    ).join('');
+
+                    const lectureItems = t.lectures.map(l =>
+                        `<div class="lecture-item">
+                            <span class="ltime">${l.time}</span> — ${l.aud}
+                        </div>`
+                    ).join('');
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>
+                            <div class="teacher-cell">
+                                <div class="t-avatar">${initials}</div>
+                                <span class="t-name">${t.teacher}</span>
+                            </div>
+                        </td>
+                        <td>${t.course}</td>
+                        <td>
+                            <div class="email-cell">
+                                <i class="fa-solid fa-envelope"></i> ${t.email}
+                            </div>
+                        </td>
+                        <td>${batchBadges}</td>
+                        <td>${lectureItems}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            });
+        }
+
+        // ── Fill course dropdown from the teacher's own schedule ──
+        function populateCourseDropdown(schedules) {
+            const select = document.getElementById('req-course');
+            select.innerHTML = '<option value="" disabled selected hidden>Select your class</option>';
+
+            const seen = new Set();
+            schedules.forEach(s => {
+                const label = `${s.course} — ${s.batch_name || s.batch} ${s.section}`;
+                if (!seen.has(label)) {
+                    seen.add(label);
+                    const opt = document.createElement('option');
+                    opt.value            = s.course;
+                    opt.textContent      = label;
+                    opt.dataset.scheduleId = s.id;
+                    select.appendChild(opt);
+                }
+            });
+        }
+
+        // ── Request modal ──
+        let currentType = 'cancel';
+
+        function openRequest(type) {
+            setType(type);
+            document.getElementById('request-overlay').classList.add('open');
+        }
+
+        function closeRequest() {
+            document.getElementById('request-overlay').classList.remove('open');
+        }
+
+        function setType(type) {
+            currentType = type;
+
+            ['cancel', 'leave', 'makeup'].forEach(t => {
+                document.getElementById(`pill-${t}`).className = 'type-pill';
+            });
+            document.getElementById(`pill-${type}`).classList.add(`active-${type}`);
+
+            const isMakeup = type === 'makeup';
+            document.getElementById('makeup-time-group').style.display = isMakeup ? 'block' : 'none';
+            document.getElementById('makeup-venue-group').style.display = isMakeup ? 'block' : 'none';
+
+            const titles = {
+                cancel: 'Cancel a Class',
+                leave:  'Apply for Leave',
+                makeup: 'Schedule Makeup Class'
+            };
+            const subs = {
+                cancel: 'Request to cancel an upcoming class',
+                leave:  'Submit a leave application to admin',
+                makeup: 'Propose a makeup session for a missed class'
+            };
+            document.getElementById('modal-title').textContent    = titles[type];
+            document.getElementById('modal-subtitle').textContent = subs[type];
+        }
+
+        async function submitRequest() {
+            const courseSelect       = document.getElementById('req-course');
+            const course             = courseSelect.value;
+            const date               = document.getElementById('req-date').value;
+            const reason             = document.getElementById('req-reason').value.trim();
+            const selectedOption     = courseSelect.options[courseSelect.selectedIndex];
+            const selectedScheduleId = selectedOption?.dataset?.scheduleId || '';
+
+            if (!course || !date || !reason) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('type',   currentType);
+                formData.append('course', course);
+                formData.append('date',   date);
+                formData.append('reason', reason);
+
+                const teacherId = sessionStorage.getItem('teacher_id');
+                if (teacherId)          formData.append('teacher_id',  teacherId);
+                if (selectedScheduleId) formData.append('schedule_id', selectedScheduleId);
+
+                const res  = await fetch('../../PHP/submitrequest.php', {
+                    method: 'POST',
+                    credentials: 'include',
+                    body:   formData
+                });
+                const raw = await res.text();
+                let data;
+                try {
+                    data = JSON.parse(raw);
+                } catch (parseErr) {
+                    console.error('Non-JSON response:', raw);
+                    alert('Server error — check PHP logs or database connection.');
+                    return;
+                }
+
+                if (data.success) {
+                    closeRequest();
+                    clearForm();
+                    document.getElementById('req-date').valueAsDate = new Date();
+                    await loadAllTeacherNotifications();
+                    showToast('Request submitted! Awaiting admin review.');
+                } else {
+                    alert(data.error || 'Request submit failed');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Network/server error while submitting request');
+            }
+        }
+
+        function clearForm() {
+            document.getElementById('req-course').selectedIndex = 0;
+            document.getElementById('req-date').value   = '';
+            document.getElementById('req-start').value  = '';
+            document.getElementById('req-end').value    = '';
+            document.getElementById('req-venue').value  = '';
+            document.getElementById('req-reason').value = '';
+        }
+
+        // ── Notifications ──
+        let notifCount = 0;
+        const notifications = [];
+
+        function addNotification(type, icon, course, date, status) {
+            notifications.unshift({ type, icon, course, date, status });
+            if (status === 'pending') {
+                notifCount++;
+                document.getElementById('notif-badge').textContent = notifCount;
+                document.getElementById('notif-badge').classList.add('show');
+            }
+            renderNotifications();
+        }
+
+        function renderNotifications() {
+            const list = document.getElementById('notif-list');
+            if (notifications.length === 0) {
+                list.innerHTML = '<div class="notif-empty">No notifications yet</div>';
+                return;
+            }
+            list.innerHTML = notifications.map(n => `
+              <div class="notif-item">
+                <div class="notif-icon ${n.status}">
+                  <i class="fa-solid ${n.icon || 'fa-bell'}"></i>
+                </div>
+                <div class="notif-text">
+                  <strong>${n.type}</strong>
+                  ${n.course} &nbsp;·&nbsp; ${n.date}
+                  <div class="notif-time">${
+                      n.status === 'pending'  ? '⏳ Awaiting admin review' :
+                      n.status === 'approved' ? '✅ Approved' :
+                                                '❌ Rejected'
+                  }</div>
+                </div>
+              </div>
+            `).join('');
+        }
+
+        async function loadAllTeacherNotifications() {
+            const teacherId = sessionStorage.getItem('teacher_id');
+            if (!teacherId) return;
+
+            try {
+                const res  = await fetch('../../PHP/get_requests.php', { credentials: 'include' });
+                const data = await res.json();
+                if (!Array.isArray(data)) return;
+
+                const typeLabels = {
+                    cancel: 'Class Cancellation',
+                    cancel_class: 'Class Cancellation',
+                    leave: 'Leave Request',
+                    makeup: 'Makeup Class'
+                };
+                const iconMap = {
+                    cancel: 'fa-circle-xmark',
+                    cancel_class: 'fa-circle-xmark',
+                    leave: 'fa-calendar-minus',
+                    makeup: 'fa-rotate-right'
+                };
+
+                const mine = data
+                    .filter(r => String(r.teacher_id) === String(teacherId))
+                    .sort((a, b) => new Date(b.submitted_at || 0) - new Date(a.submitted_at || 0));
+
+                notifications.length = 0;
+                notifCount = 0;
+                document.getElementById('notif-badge').textContent = '0';
+                document.getElementById('notif-badge').classList.remove('show');
+
+                mine.forEach(r => {
+                    notifications.push({
+                        type: typeLabels[r.type] || r.type,
+                        icon: iconMap[r.type] || 'fa-bell',
+                        course: r.course,
+                        date: r.date,
+                        status: r.status
+                    });
+                });
+
+                notifCount = mine.filter(r => r.status === 'pending').length;
+                if (notifCount > 0) {
+                    document.getElementById('notif-badge').textContent = notifCount;
+                    document.getElementById('notif-badge').classList.add('show');
+                }
+                renderNotifications();
+            } catch (e) {
+                console.error('Notification load failed:', e);
+            }
+        }
+
+        function toggleNotifPanel() {
+            const panel = document.getElementById('notif-panel');
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                notifCount = 0;
+                document.getElementById('notif-badge').classList.remove('show');
+            }
+        }
+
+        // Close notif panel on outside click
+        document.addEventListener('click', function (e) {
+            const panel = document.getElementById('notif-panel');
+            const btn   = document.querySelector('.notif-btn');
+            if (panel && btn && !panel.contains(e.target) && !btn.contains(e.target)) {
+                panel.classList.remove('open');
+            }
+        });
+
+        // Close modal on outside click
+        document.getElementById('request-overlay').addEventListener('click', function (e) {
+            if (e.target === this) closeRequest();
+        });
+
+        // ── Toast ──
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+    </script>
+</body>
+
+</html>

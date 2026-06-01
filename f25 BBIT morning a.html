@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — My Schedule</title>
+  <link rel="stylesheet" href="schedule.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== TOP NAVIGATION BAR ===== -->
+  <header class="topbar">
+    <button class="btn-back" aria-label="Go back">
+      <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      Back
+    </button>
+    <h1 class="topbar__title">Student Dashboard</h1>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <!-- ===== PAGE HEADER ===== -->
+    <div class="page-header">
+      <h2 class="page-title">F25(BBIT) - Morning A</h2>
+      <button class="btn-change-batch">Change Batch</button>
+    </div>
+
+    <!-- ===== SCHEDULE DAYS ===== -->
+
+    <!-- ───────── MONDAY ───────── -->
+    <section class="day-card" aria-labelledby="day-monday">
+      <h3 class="day-card__heading" id="day-monday">Monday</h3>
+
+      <div class="class-list">
+
+        <!-- Class 1 -->
+        <div class="class-row">
+          <div class="class-row__left">
+            <span class="class-row__name">Advanced Databases</span>
+            <span class="class-row__teacher">Dr. Naeem Ullah</span>
+          </div>
+          <div class="class-row__right">
+            <span class="class-row__time">08:15 – 09:30</span>
+            <span class="class-row__room">Aud 4</span>
+          </div>
+        </div>
+
+        <!-- Class 2 -->
+        <div class="class-row">
+          <div class="class-row__left">
+            <span class="class-row__name">Machine Learning</span>
+            <span class="class-row__teacher">Prof.Fahad Ali kazmi</span>
+          </div>
+          <div class="class-row__right">
+            <span class="class-row__time">09:30 – 11:00</span>
+            <span class="class-row__room">Aud 6</span>
+          </div>
+        </div>
+
+        <!-- Class 3 -->
+        <div class="class-row">
+          <div class="class-row__left">
+            <span class="class-row__name">Principles of MArketing </span>
+            <span class="class-row__teacher">Dr.Hina Saleem</span>
+          </div>
+          <div class="class-row__right">
+            <span class="class-row__time">11:00 – 12:30</span>
+            <span class="class-row__room">Aud 7</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ───────── TUESDAY ───────── -->
+    <section class="day-card" aria-labelledby="day-tuesday">
+      <h3 class="day-card__heading" id="day-tuesday">Tuesday</h3>
+
+      <div class="class-list">
+
+        <!-- Class 1 -->
+        <div class="class-row">
+          <div class="class-row__left">
+            <span class="class-row__name">Software Engineering</span>
+            <span class="class-row__teacher">Dr. Emily Davis</span>
+          </div>
+          <div class="class-row__right">
+            <span class="class-row__time">08:00 – 09:30</span>
+            <span class="class-row__room">Aud 4</span>
+          </div>
+        </div>
+
+        <!-- Class 2 -->
+        <div class="class-row">
+          <div class="class-row__left">
+            <span class="class-row__name">Operating Systems</span>
+            <span class="class-row__teacher">Prof. Nadia Malik</span>
+          </div>
+          <div class="class-row__right">
+            <span class="class-row__time">09:30 – 11:00</span>
+            <span class="class-row__room">Aud 9</span>
+          </div>
+        </div>
+        <!-- Class 2 -->
+        <div class="class-row">
+          <div class="class-row__left">
+            <span class="class-row__name">Operating Systems</span>
+            <span class="class-row__teacher">Prof. Diya Alam</span>
+          </div>
+          <div class="class-row__right">
+            <span class="class-row__time">09:30 – 11:00</span>
+            <span class="class-row__room">Aud 2</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ───────── WEDNESDAY ───────── -->
+    <section class="day-card" aria-labelledby="day-wednesday">
+      <h3 class="day-card__heading" id="day-wednesday">Wednesday</h3>
+
+      <div class="class-list">
+
+        <!-- Class 1 -->
+        <div class="class-row">
+          <div class="class-row__left">
+            <span class="class-row__name">Cloud Computing</span>
+            <span class="class-row__teacher">Prof. James Wilson</span>
+          </div>
+          <div class="class-row__right">
+            <span class="class-row__time">08:00 – 09:30</span>
+            <span class="class-row__room">Aud 6</span>
+          </div>
+        </div>
+
+        <!-- Class 2 -->
+        <div class="class-row">
+          <div class="class-row__left">
+            <span class="class-row__name">Computer Networks</span>
+            <span class="class-row__teacher">Dr. Bilal Tahir</span>
+          </div>
+          <div class="class-row__right">
+            <span class="class-row__time">09:30 – 11:00</span>
+            <span class="class-row__room">Aud 4</span>
+          </div>
+        </div>
+
+       
+      </div>
+    </section>
+
+    <!-- ───────── THURSDAY ───────── -->
+    <section class="day-card day-card--thursday" aria-labelledby="day-thursday">
+      <h3 class="day-card__heading day-card__heading--thursday" id="day-thursday">Thursday</h3>
+
+      <div class="class-list">
+
+        <!-- Class 1 -->
+        <div class="class-row">
+          <div class="class-row__left">
+            <span class="class-row__name">Database Systems</span>
+            <span class="class-row__teacher">Dr. Ahmed Raza</span>
+          </div>
+          <div class="class-row__right">
+            <span class="class-row__time">08:00 – 09:30</span>
+            <span class="class-row__room">Aud 4</span>
+          </div>
+        </div>
+
+        <!-- Class 2 -->
+        <div class="class-row">
+          <div class="class-row__left">
+            <span class="class-row__name">Artificial Intelligence</span>
+            <span class="class-row__teacher">Prof. Usman Ali</span>
+          </div>
+          <div class="class-row__right">
+            <span class="class-row__time">09:30 – 11:00</span>
+            <span class="class-row__room">Lab 2</span>
+          </div>
+        </div>
+
+        <!-- Class 3 -->
+        <div class="class-row">
+          <div class="class-row__left">
+            <span class="class-row__name">Data Structures</span>
+            <span class="class-row__teacher">Dr. Fatima Qureshi</span>
+          </div>
+          <div class="class-row__right">
+            <span class="class-row__time">11:00 – 12:30</span>
+            <span class="class-row__room">Seminar Hall</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    
+      
+
+    
+
+  </main>
+
+  <script src="../JS/navigation.js"></script>
+</body>
+</html>
